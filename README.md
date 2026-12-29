@@ -1,5 +1,7 @@
 # Predicting a sign change in Diósi–Penrose path correlations
 
+[![DOI · all versions](https://zenodo.org/badge/DOI/10.5281/zenodo.25768249.svg)](https://doi.org/10.5281/zenodo.25768249)
+
 **English** · [日本語](docs/README.md) · [Study index](studies/README.md) · [Reproduction ZIP](https://github.com/Riku-Tono/quantum-gravity-theory/releases/download/v1.1.1/quantum-gravity-theory-v1.1.1.zip) · [Windows x64 offline ZIP](https://github.com/Riku-Tono/quantum-gravity-theory/releases/download/v1.1.1/quantum-gravity-theory-v1.1.1-win-x64-py314.zip) · [Checksums](https://github.com/Riku-Tono/quantum-gravity-theory/releases/download/v1.1.1/SHA256SUMS.txt) · [Cite](CITATION.cff)
 
 **Can one path separation predict where the correlation changes sign at another?** In this simulation, increasing the separation from 5.5 to 7.75 μm moves the predicted zero by **+0.202215 μm**. A shared environmental force can bias the inferred Diósi–Penrose (DP) regularization width σ even when the shift is easy to detect.
@@ -100,4 +102,4 @@ Third-party material, including the NumPy and SciPy wheels in the offline ZIP, r
 
 ## Citation
 
-Riku Tono (2026). *Predicting a sign change in Diósi–Penrose path correlations* (version 1.1.1) [Software]. [GitHub release](https://github.com/Riku-Tono/quantum-gravity-theory/releases/tag/v1.1.1) · [CITATION.cff](CITATION.cff)
+Riku Tono (2026). *Predicting a sign change in Diósi–Penrose path correlations* (version 1.1.1) [Software]. Zenodo. [https://doi.org/10.5281/zenodo.25768250](https://doi.org/10.5281/zenodo.25768250) · [GitHub release](https://github.com/Riku-Tono/quantum-gravity-theory/releases/tag/v1.1.1) · [CITATION.cff](CITATION.cff)

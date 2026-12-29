@@ -1,5 +1,7 @@
 # Diósi–Penrose モデルで経路相関の符号反転を予測する
 
+[![DOI・全バージョン共通](https://zenodo.org/badge/DOI/10.5281/zenodo.25768249.svg)](https://doi.org/10.5281/zenodo.25768249)
+
 [English](../README.md) · **日本語** · [解析一覧](../studies/README.md) · [再現用 ZIP](https://github.com/Riku-Tono/quantum-gravity-theory/releases/download/v1.1.1/quantum-gravity-theory-v1.1.1.zip) · [Windows x64 オフライン版](https://github.com/Riku-Tono/quantum-gravity-theory/releases/download/v1.1.1/quantum-gravity-theory-v1.1.1-win-x64-py314.zip) · [SHA-256](https://github.com/Riku-Tono/quantum-gravity-theory/releases/download/v1.1.1/SHA256SUMS.txt) · [引用情報](../CITATION.cff)
 
 **ある経路間隔での測定から、間隔を変えたときに相関の符号が反転する位置を予測できるか。** 模擬実験では、経路間隔を 5.5 μm から 7.75 μm に広げると、反転点は **+0.202215 μm** 移動した。ただし、移動を検出できても、2 粒子に共通する力があると Diósi–Penrose（DP）モデルの正則化幅 σ を誤って推定することがある。
@@ -100,4 +102,4 @@ Copyright © 2026 Riku Tono.
 
 ## 引用情報
 
-Riku Tono (2026). *Predicting a sign change in Diósi–Penrose path correlations* (version 1.1.1) [Software]. [GitHub リリース](https://github.com/Riku-Tono/quantum-gravity-theory/releases/tag/v1.1.1) · [CITATION.cff](../CITATION.cff)
+Riku Tono (2026). *Predicting a sign change in Diósi–Penrose path correlations* (version 1.1.1) [Software]. Zenodo. [https://doi.org/10.5281/zenodo.25768250](https://doi.org/10.5281/zenodo.25768250) · [GitHub リリース](https://github.com/Riku-Tono/quantum-gravity-theory/releases/tag/v1.1.1) · [CITATION.cff](../CITATION.cff)
