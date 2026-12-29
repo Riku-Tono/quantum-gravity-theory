@@ -1,6 +1,6 @@
 # Predicting a sign change in Diósi–Penrose path correlations
 
-**English** · [日本語](docs/README.md) · [Study index](studies/README.md) · [Reproduction ZIP](https://github.com/Riku-Tono/quantum-gravity-theory/releases/download/v1.1.0/quantum-gravity-theory-v1.1.0.zip) · [Windows x64 offline ZIP](https://github.com/Riku-Tono/quantum-gravity-theory/releases/download/v1.1.0/quantum-gravity-theory-v1.1.0-win-x64-py314.zip) · [Checksums](https://github.com/Riku-Tono/quantum-gravity-theory/releases/download/v1.1.0/SHA256SUMS.txt) · [Cite](CITATION.cff)
+**English** · [日本語](docs/README.md) · [Study index](studies/README.md) · [Reproduction ZIP](https://github.com/Riku-Tono/quantum-gravity-theory/releases/download/v1.1.1/quantum-gravity-theory-v1.1.1.zip) · [Windows x64 offline ZIP](https://github.com/Riku-Tono/quantum-gravity-theory/releases/download/v1.1.1/quantum-gravity-theory-v1.1.1-win-x64-py314.zip) · [Checksums](https://github.com/Riku-Tono/quantum-gravity-theory/releases/download/v1.1.1/SHA256SUMS.txt) · [Cite](CITATION.cff)
 
 **Can one path separation predict where the correlation changes sign at another?** In this simulation, increasing the separation from 5.5 to 7.75 μm moves the predicted zero by **+0.202215 μm**. A shared environmental force can bias the inferred Diósi–Penrose (DP) regularization width σ even when the shift is easy to detect.
 
@@ -89,6 +89,15 @@ The linked methods and reports are in Japanese. The first two studies use a tran
 
 In the separate transverse calculation at 5 s and D = L = 10 μm, the [reference forecast](studies/environment_bound/results/summary.json) gives YY = 0.293957. A symmetric Gaussian environment with an independently established positive cross-rate cap of 0.030 s⁻¹ could give at most 0.225594. Raising the cap to 0.04432612 s⁻¹ (rounded) would already allow the same YY mean. The cap is a design assumption. See the [reference tables](studies/reference/README.md) for the numerical comparison.
 
+## Licenses
+
+Copyright © 2026 Riku Tono.
+
+- **Code** — The original Python source, tests and reproduction scripts use the [MIT License](LICENSE). Keep the copyright and permission notices with copies or substantial portions of the software.
+- **Documentation and data** — The original guides, reports, figures and numerical tables use [CC BY 4.0](LICENSES/CC-BY-4.0.txt) wherever copyright or similar rights apply. Credit Riku Tono, link to the [source release](https://github.com/Riku-Tono/quantum-gravity-theory/releases/tag/v1.1.1) and the [license](https://creativecommons.org/licenses/by/4.0/), and indicate any changes.
+
+Third-party material, including the NumPy and SciPy wheels in the offline ZIP, retains its own licenses.
+
 ## Citation
 
-Riku Tono (2026). *Predicting a sign change in Diósi–Penrose path correlations* (version 1.1.0) [Software]. [GitHub release](https://github.com/Riku-Tono/quantum-gravity-theory/releases/tag/v1.1.0) · [CITATION.cff](CITATION.cff)
+Riku Tono (2026). *Predicting a sign change in Diósi–Penrose path correlations* (version 1.1.1) [Software]. [GitHub release](https://github.com/Riku-Tono/quantum-gravity-theory/releases/tag/v1.1.1) · [CITATION.cff](CITATION.cff)

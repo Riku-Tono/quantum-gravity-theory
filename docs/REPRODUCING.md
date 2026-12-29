@@ -1,6 +1,6 @@
 # Reproducing the simulations
 
-[English overview](../README.md) · [日本語の概要と実行手順](README.md) · [Release files](https://github.com/Riku-Tono/quantum-gravity-theory/releases/tag/v1.1.0)
+[English overview](../README.md) · [日本語の概要と実行手順](README.md) · [Release files](https://github.com/Riku-Tono/quantum-gravity-theory/releases/tag/v1.1.1)
 
 Use a fresh extraction or a clean Git checkout. The Windows reference environment is 64-bit CPython 3.14.11, NumPy 2.5.5 and SciPy 1.18.1. The runner uses only the standard library until the numerical checks begin.
 
@@ -56,7 +56,7 @@ To run this part alone, use `python -X utf8 -B studies/kernel_test/replay.py --f
 
 ### Check a download
 
-Use the published [SHA256SUMS.txt](https://github.com/Riku-Tono/quantum-gravity-theory/releases/download/v1.1.0/SHA256SUMS.txt) to compare the ZIP hash before extracting. PowerShell users can run `Get-FileHash -Algorithm SHA256 .\quantum-gravity-theory-v1.1.0*.zip`. The internal `SHA256SUMS` covers the extracted files. Editing them or rerunning a module in place can change those hashes. Use a separate working copy for exploratory edits.
+Use the published [SHA256SUMS.txt](https://github.com/Riku-Tono/quantum-gravity-theory/releases/download/v1.1.1/SHA256SUMS.txt) to compare the ZIP hash before extracting. PowerShell users can run `Get-FileHash -Algorithm SHA256 .\quantum-gravity-theory-v1.1.1*.zip`. The internal `SHA256SUMS` covers the extracted files. Editing them or rerunning a module in place can change those hashes. Use a separate working copy for exploratory edits.
 
 ## Optional figures and reports
 

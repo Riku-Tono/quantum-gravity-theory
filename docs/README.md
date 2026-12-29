@@ -1,6 +1,6 @@
 # Diósi–Penrose モデルで経路相関の符号反転を予測する
 
-[English](../README.md) · **日本語** · [解析一覧](../studies/README.md) · [再現用 ZIP](https://github.com/Riku-Tono/quantum-gravity-theory/releases/download/v1.1.0/quantum-gravity-theory-v1.1.0.zip) · [Windows x64 オフライン版](https://github.com/Riku-Tono/quantum-gravity-theory/releases/download/v1.1.0/quantum-gravity-theory-v1.1.0-win-x64-py314.zip) · [SHA-256](https://github.com/Riku-Tono/quantum-gravity-theory/releases/download/v1.1.0/SHA256SUMS.txt) · [引用情報](../CITATION.cff)
+[English](../README.md) · **日本語** · [解析一覧](../studies/README.md) · [再現用 ZIP](https://github.com/Riku-Tono/quantum-gravity-theory/releases/download/v1.1.1/quantum-gravity-theory-v1.1.1.zip) · [Windows x64 オフライン版](https://github.com/Riku-Tono/quantum-gravity-theory/releases/download/v1.1.1/quantum-gravity-theory-v1.1.1-win-x64-py314.zip) · [SHA-256](https://github.com/Riku-Tono/quantum-gravity-theory/releases/download/v1.1.1/SHA256SUMS.txt) · [引用情報](../CITATION.cff)
 
 **ある経路間隔での測定から、間隔を変えたときに相関の符号が反転する位置を予測できるか。** 模擬実験では、経路間隔を 5.5 μm から 7.75 μm に広げると、反転点は **+0.202215 μm** 移動した。ただし、移動を検出できても、2 粒子に共通する力があると Diósi–Penrose（DP）モデルの正則化幅 σ を誤って推定することがある。
 
@@ -89,6 +89,15 @@ python -X utf8 -B reproduce.py --setup --full
 
 別の横配置による[基準計算](../studies/environment_bound/results/summary.json)では、5 秒、D = L = 10 μm で DP と環境を合わせた予測は YY = 0.293957 だった。対称ガウス位相雑音で、環境相関率の上限を独立に 0.030 s⁻¹ と保証できれば、環境だけで作れる YY は最大 0.225594 となる。上限を約 0.04432612 s⁻¹ まで緩めると同じ平均値を環境だけで再現できる。上限値は設計上の仮定である。[元の計算との照合](../studies/reference/README.md)には数値表だけを使用した。
 
+## ライセンス
+
+Copyright © 2026 Riku Tono.
+
+- **コード**　独自に作成した Python コード、テスト、再現スクリプトには [MIT ライセンス](../LICENSE)を適用する。複製物やソフトウェアの重要な部分には著作権表示と許諾文を残す。
+- **資料とデータ**　独自に作成した解説、レポート、図、数値表には、著作権等の権利が及ぶ範囲で [CC BY 4.0](../LICENSES/CC-BY-4.0.txt) を適用する。共有時は Riku Tono を著者として示し、[元のリリース](https://github.com/Riku-Tono/quantum-gravity-theory/releases/tag/v1.1.1)と[ライセンス](https://creativecommons.org/licenses/by/4.0/)へのリンクを添え、変更した場合はその旨を明記する。
+
+オフライン版に同梱した NumPy・SciPy など、第三者の著作物にはそれぞれのライセンスが適用される。
+
 ## 引用情報
 
-Riku Tono (2026). *Predicting a sign change in Diósi–Penrose path correlations* (version 1.1.0) [Software]. [GitHub リリース](https://github.com/Riku-Tono/quantum-gravity-theory/releases/tag/v1.1.0) · [CITATION.cff](../CITATION.cff)
+Riku Tono (2026). *Predicting a sign change in Diósi–Penrose path correlations* (version 1.1.1) [Software]. [GitHub リリース](https://github.com/Riku-Tono/quantum-gravity-theory/releases/tag/v1.1.1) · [CITATION.cff](../CITATION.cff)
