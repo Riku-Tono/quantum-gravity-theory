@@ -1,0 +1,66 @@
+{
+  "evidence": "simulation_only_no_external_calibration",
+  "reference": {
+    "t_s": 5.0,
+    "d_um": 10.0,
+    "c_reference_per_s": 0.015,
+    "yy_reference_env": 0.11153991240164224,
+    "yy_DP": 0.29395684101801,
+    "xx_DP": 0.2976353976353554,
+    "yy_env_max": 0.22559418195298675,
+    "gap": 0.06836265906502326,
+    "critical_c_per_s": 0.04432612209776879,
+    "yy_DP_min": 0.18572337023916696,
+    "yy_DP_max": 0.3420829787887411
+  },
+  "a_per_s": 0.2765086247383625,
+  "u_per_s": 0.23901485799048894,
+  "total_gamma": 0.3065086247383625,
+  "total_v": 0.25401485799048895,
+  "rate_from_ratio": 0.25401485799048895,
+  "death_s": 3.1301656037431296,
+  "safe_s_all_c": 4.356513238514804,
+  "cross_s": 6.162275006855308,
+  "cross_s_worst_c": 4.4218333448354,
+  "c_for_DP_equality": -0.011041000056814576,
+  "cross_um": 13.104573765384753,
+  "exact_known_cap": {
+    "status": "ok",
+    "n": 1714,
+    "cutoff": 1084,
+    "false_positive": 0.049682580858653375,
+    "power": 0.9003015660379522
+  },
+  "signal_after_calibration": {
+    "n": 2200,
+    "cutoff": 1394,
+    "false_positive": 0.023303625621855464,
+    "power": 0.9082612666832551
+  },
+  "assumed_true_sum_variance_rad2": 0.8999999999999999,
+  "gaussian_n": 1000,
+  "gaussian_plan": {
+    "reserve_per_s": 0.0025,
+    "max_sample_variance_rad2": 1.005636734867192,
+    "pass_probability": 0.9944873216532908,
+    "unconditional_power": 0.9032543144652557
+  },
+  "bounded_n": 10000,
+  "bounded_plan": {
+    "reserve_YY": 0.01,
+    "max_mean_Q": 0.20201316679558054,
+    "reference_expected_Q": 0.18118592418911333,
+    "pass_probability_lower": 0.9998292791329727,
+    "unconditional_power_lower": 0.9081062075323196
+  },
+  "verification": {
+    "sha256": "6a4e6d8e5dd38cf1f092023d89147bfb7b3609c422e959007d43cfd41644c29a",
+    "rows": {
+      "time": 21014,
+      "distance": 351,
+      "noise": 246
+    },
+    "compared_values": 86444,
+    "max_abs_YY_XX_error": 1.0325074129013956e-14
+  }
+}

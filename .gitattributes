@@ -1,0 +1,5 @@
+# Byte-exact snapshots. The holdout prediction includes hashes of four source files.
+* -text whitespace=trailing-space,space-before-tab,cr-at-eol
+*.zip binary
+*.pdf binary
+*.png binary

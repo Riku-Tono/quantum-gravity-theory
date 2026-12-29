@@ -1,0 +1,5 @@
+﻿rho,floor_error,false_positive_pct,move_power_pct,log14_false_positive_pct,log14_move_power_pct
+0.0,True,5.223,89.3365,5.19,89.61
+0.5,True,4.8995,89.737,4.95,90.0
+1.0,True,4.553999999999999,90.2615,4.65,90.39
+0.0,False,4.894,89.8975,,

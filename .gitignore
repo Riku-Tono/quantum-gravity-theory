@@ -1,0 +1,12 @@
+/log/
+/tmp/
+/output/*
+!/output/pdf/
+/.venv*/
+/wheels/
+/recomputed*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+Thumbs.db

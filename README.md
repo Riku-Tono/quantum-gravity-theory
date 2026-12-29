@@ -1,0 +1,81 @@
+# Predicting a sign change in Diósi–Penrose path correlations
+
+**English** · [日本語](ja/README.md) · [Reproduction ZIP](https://github.com/Riku-Tono/quantum-gravity-theory/releases/download/v1.0.0/quantum-gravity-theory-v1.0.0.zip) · [Windows x64 offline ZIP](https://github.com/Riku-Tono/quantum-gravity-theory/releases/download/v1.0.0/quantum-gravity-theory-v1.0.0-win-x64-py314.zip) · [Checksums](https://github.com/Riku-Tono/quantum-gravity-theory/releases/download/v1.0.0/SHA256SUMS.txt)
+
+**Can one path separation predict where the correlation changes sign at another?** In this simulation, increasing the separation from 5.5 to 7.75 μm moves the predicted zero by **+0.202215 μm**. A shared environmental force can bias the inferred Diósi–Penrose (DP) regularization width σ even when the shift is easy to detect.
+
+> All results use simulated data. No apparatus calibration or experimental evidence for a gravitational origin is available here.
+
+![Two nominal corrected correlations cross zero at 19.577728 and 19.779943 micrometres.](figures/zero_shift.png)
+
+[Curve data](path_prediction/results/curves.csv) · [Computed roots](sigma_zero/results/geometry.csv) · [Figure script](figures/zero_shift.py)
+
+## Reproduce the results
+
+Extract either ZIP and open a terminal in the directory containing `reproduce.py`. Use **CPython 3.14 with pip**. On Windows, `py -3.14` can replace `python`.
+
+```sh
+python -X utf8 -B reproduce.py --setup
+```
+
+This verifies the file hashes, installs [NumPy and SciPy](requirements.txt) into a local `.venv-repro` and runs **69 tests in eight suites** against the supplied snapshot. The small ZIP downloads wheels. The offline ZIP includes both wheels for standard Windows x64 CPython 3.14. It does not include Python itself.
+
+For a **fresh numerical run**, use the following command instead. It starts without the saved result tables, regenerates the Monte Carlo samples, runs the tests and compares the outputs with the snapshot. Allow extra time and at least 1 GB of free disk space.
+
+```sh
+python -X utf8 -B reproduce.py --setup --full
+```
+
+The new directory `recomputed-*/study/` contains tables and logs. The published results stay intact. [Reproduction details](REPRODUCING.md) cover the comparison tolerances, environment, integrity checks and optional plots and reports.
+
+## What moves and what is measured?
+
+Each of two 10⁻¹⁴ kg spheres occupies two paths separated by **L**. The path axes lie along the line connecting their midpoints, which are **D** apart. We set σ = 10 μm, hold for 5 s and include the finite sphere radius and 64 path exchanges. We combine the two path-qubit correlations XX and YY with an independent estimate of environmental phase noise to obtain **Z**.
+
+The figure shows the expected Z under ideal correction. At L = 5.5 μm, the [uncorrected YY curve](sigma_zero/results/summary.json) has **two** zeros in the 15–30 μm scan, at 16.678 and 19.849 μm. Simply reading off either crossing would bias σ.
+
+| Configuration | L | Sampled distances D | Model zero of Z |
+|---|---:|---:|---:|
+| A · estimate σ | 5.50 μm | 18.50 and 21.00 μm | 19.577728 μm |
+| B · test the prediction | 7.75 μm | 18.75 and 21.00 μm | 19.779943 μm |
+
+We [freeze the prediction from A](path_prediction/results/locked.json) before simulating independent counts at B. Both use the same physical model. In [one six-million-shot example](path_prediction/results/validation.json), A predicted 19.780294 μm and B gave 19.775446 μm without refitting σ. Over 100,000 repetitions, the [central 95% interval for the difference](path_prediction/results/power.csv) was −0.124 to +0.121 μm.
+
+The **no-shift control** translates B's intrinsic curve so that its zero coincides with A's. Rejecting this control only tests that specific prediction. Other environmental models can also shift the zero.
+
+## A shift can survive a biased estimate
+
+With seven million shots over 100 cycles, we bracket each measurement block with calibration. We then add an uncorrected correlation rate proportional to L². The two rows show simulated frequencies at σ = 10 μm.
+
+| Extra rate at A | Simulated campaigns | False positive | Shift detection | σ within 1% |
+|---|---:|---:|---:|---:|
+| [None](drift_study/results/confirm.csv) | 120,000 | 3.65% | 91.99% | 120,000 / 120,000 |
+| [+0.00075 s⁻¹](drift_study/results/challenge.csv) | 36,000 | 3.29% | 93.03% | 73.93% |
+
+This motivates a separate sensor that can isolate the L² term without picking up the DP signal. **That selectivity remains unverified.** We simulated three true σ values (9.9, 10.0 and 10.1 μm) and three signed background rates at A (−0.00075, 0 and +0.00075 s⁻¹). The design uses 300,000 regular calibration windows plus the additional 5 s windows below.
+
+| Extra windows | False positive ≤ | Power ≥ | σ within 1% ≥ | Residual in target ≥ | Modeled days |
+|---:|---:|---:|---:|---:|---:|
+| 1,800 | 4.721% | 90.361% | 96.030% | 58.37% | 423.53 |
+| 30,000 | 4.730% | 90.390% | 99.991% | 96.03% | 425.16 |
+
+The first three columns of rates are [simultaneous Monte Carlo limits](l2_calibration/results/summary.json). [Residual coverage](l2_calibration/results/coverage.csv) uses a separate correction for multiple comparisons and the A-equivalent target of **−0.00015 to +0.00053 s⁻¹**. These bounds describe simulation uncertainty within each family. They do not establish a minimum sample size, performance between grid points or the feasibility of the sensor.
+
+The [noise-source study](white_floor/results/sensitivity.csv) illustrates why the mechanism matters. Equal local attenuation at both distances cancels in the noiseless ratio, though it can reduce precision. Omitting correlated thermal scattering at 8 K shifts the estimated σ in A by **+0.109 μm** in that model.
+
+## Explore the eight studies
+
+The linked methods and reports are in Japanese. The first two studies use a transverse geometry. The remaining studies use longitudinal paths to investigate the sign change.
+
+| Question | Methods and code | Results |
+|---|---|---|
+| How large can YY be under correlated Gaussian phase noise alone? | [Environmental bound](environment_bound/README.md) | [Summary](environment_bound/results/summary.json) · [PDF](output/pdf/environment_bound_ja.pdf) |
+| How sensitive is vibration suppression to path exchange timing? | [Path exchange](path_exchange/README.md) | [Candidates](path_exchange/results/candidates.csv) |
+| How does a zero determine σ for finite spheres? | [Inversion](sigma_zero/README.md) | [Geometry](sigma_zero/results/geometry.csv) · [PDF](output/pdf/sigma_zero_ja.pdf) |
+| Does the prediction survive a change in L? | [Holdout test](path_prediction/README.md) | [Power](path_prediction/results/power.csv) · [PDF](output/pdf/path_prediction_ja.pdf) |
+| Which calibration errors matter most? | [Error budget](calibration_spec/README.md) | [Tolerances](calibration_spec/results/tolerances.csv) |
+| How does timing affect the test under drift? | [Drift study](drift_study/README.md) | [Stress tests](drift_study/results/challenge.csv) · [PDF](output/pdf/drift_study_ja.pdf) |
+| How many extra calibration windows help? | [L² calibration](l2_calibration/README.md) | [Grid](l2_calibration/results/grid_check.csv) · [PDF](output/pdf/l2_calibration_ja.pdf) |
+| Which noise sources bias σ? | [White noise](white_floor/README.md) | [Sensitivity](white_floor/results/sensitivity.csv) |
+
+In the separate transverse calculation at 5 s and D = L = 10 μm, the [reference forecast](environment_bound/results/summary.json) gives YY = 0.293957. A symmetric Gaussian environment with an independently established positive cross-rate cap of 0.030 s⁻¹ could give at most 0.225594. Raising the cap to 0.04432612 s⁻¹ (rounded) would already allow the same YY mean. The cap is a design assumption. See the [reference tables](reference/README.md) for the numerical comparison.

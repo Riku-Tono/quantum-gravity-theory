@@ -1,0 +1,181 @@
+{
+  "blackbody_integrals": {
+    "temp_K": 6.0,
+    "mean_q2_over_k2": 2.0,
+    "scatter_ratio": 0.9999999999999999,
+    "absorb_ratio": 1.0000000000000004,
+    "scatter_small_L_ratio": 0.9999991362486111,
+    "absorb_small_L_ratio": 0.9999998576934985,
+    "scatter_finite_L": [
+      {
+        "temp_K": 4.0,
+        "L_um": 5.5,
+        "exact_over_quadratic": 0.9988397908974076
+      },
+      {
+        "temp_K": 4.0,
+        "L_um": 7.75,
+        "exact_over_quadratic": 0.9976984279336355
+      },
+      {
+        "temp_K": 4.0,
+        "L_um": 10.0,
+        "exact_over_quadratic": 0.9961726384937453
+      },
+      {
+        "temp_K": 8.0,
+        "L_um": 5.5,
+        "exact_over_quadratic": 0.995371814935429
+      },
+      {
+        "temp_K": 8.0,
+        "L_um": 7.75,
+        "exact_over_quadratic": 0.9908433981445236
+      },
+      {
+        "temp_K": 8.0,
+        "L_um": 10.0,
+        "exact_over_quadratic": 0.9848275848543461
+      },
+      {
+        "temp_K": 10.0,
+        "L_um": 5.5,
+        "exact_over_quadratic": 0.9927832264945496
+      },
+      {
+        "temp_K": 10.0,
+        "L_um": 7.75,
+        "exact_over_quadratic": 0.9857505687067555
+      },
+      {
+        "temp_K": 10.0,
+        "L_um": 10.0,
+        "exact_over_quadratic": 0.9764515502909735
+      }
+    ]
+  },
+  "coherence_mc": [
+    {
+      "temp_K": 4.0,
+      "D_um": 20.0,
+      "mc": 0.9106331609488102,
+      "standard_error": 0.00016290672627913768,
+      "quadrature": 0.9105899410368626
+    },
+    {
+      "temp_K": 8.0,
+      "D_um": 10.0,
+      "mc": 0.9106331609488102,
+      "standard_error": 0.00016290672627913768,
+      "quadrature": 0.9105899410368626
+    },
+    {
+      "temp_K": 8.0,
+      "D_um": 20.0,
+      "mc": 0.6727193887318956,
+      "standard_error": 0.0004978802963846069,
+      "quadrature": 0.672669034763489
+    },
+    {
+      "temp_K": 10.0,
+      "D_um": 20.0,
+      "mc": 0.5207150629654084,
+      "standard_error": 0.0006381671244429482,
+      "quadrature": 0.5207294961910682
+    }
+  ],
+  "gas_kicks": {
+    "temp_K": 4.0,
+    "mean_q2_over_8mkT": 0.9993558697379943,
+    "lambda_ratio": 1.000793262060665,
+    "mean_speed_ratio": 0.9995703083117021,
+    "kick_times_L_over_hbar_at_5p5um": 74330.19976605532,
+    "decoherence_per_collision": [
+      {
+        "L_nm": 0.01,
+        "loss": 0.004392530019973417
+      },
+      {
+        "L_nm": 0.1,
+        "loss": 0.34292432573261156
+      },
+      {
+        "L_nm": 1.0,
+        "loss": 0.9925683852126874
+      },
+      {
+        "L_nm": 10.0,
+        "loss": 1.001239390338748
+      },
+      {
+        "L_nm": 100.0,
+        "loss": 0.9996338289195295
+      }
+    ]
+  },
+  "emission": {
+    "power_ratio": 1.0000000206478001,
+    "ode_end_temp_K": 9.99999987289174,
+    "formula_end_temp_K": 10.0,
+    "heat_capacity_10K_J_per_K": 1.459322105029587e-16
+  },
+  "statistics": [
+    {
+      "kind": "単粒子",
+      "rate": 0.0064,
+      "shots": 6000,
+      "mc_sd": 0.0006657442604083702,
+      "formula_sd": 0.0006637891169214576
+    },
+    {
+      "kind": "単粒子",
+      "rate": 0.02,
+      "shots": 2200,
+      "mc_sd": 0.0019965698728611177,
+      "formula_sd": 0.002006366041833163
+    },
+    {
+      "kind": "遠方ペア",
+      "rate": 0.001690353954116893,
+      "shots": 4000000,
+      "mc_sd": 0.00018229113678204024,
+      "formula_sd": 0.00018352270500324533,
+      "mc_mean": 0.0016883786837007158
+    }
+  ],
+  "units": {
+    "pair_sd_unit": 0.36267461998252076,
+    "calibration_spec_unit": 0.36267461998252076,
+    "newton_u_100um": -0.0019080077637267162,
+    "full_u_100um": -0.001908007756596481
+  },
+  "sample_level": [
+    {
+      "case": "気体 0.020 と粒子ごとの反跳 0.020 を校正が見ない",
+      "reps": 400,
+      "mean_bias_um": 0.0012995794451082787,
+      "standard_error_um": 0.0026641933086618804,
+      "predicted_bias_um": 3.3609959260161304e-08,
+      "sd_um": 0.05328386617323761,
+      "deviation_in_se": 0.4877821106013247
+    },
+    {
+      "case": "共通の力 0.0026 を校正が見ない",
+      "reps": 400,
+      "mean_bias_um": 0.09357542819145692,
+      "standard_error_um": 0.0022170183138043443,
+      "predicted_bias_um": 0.09086734898545856,
+      "sd_um": 0.04434036627608689,
+      "deviation_in_se": 1.2214960919070477
+    },
+    {
+      "case": "共通の力 0.0026 を校正が見る（気体は見ない）",
+      "reps": 400,
+      "mean_bias_um": -0.00047847268699285905,
+      "standard_error_um": 0.0023351331031965126,
+      "predicted_bias_um": 3.3609959260161304e-08,
+      "sd_um": 0.04670266206393025,
+      "deviation_in_se": -0.20491606936542606
+    }
+  ]
+}

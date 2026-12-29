@@ -1,0 +1,850 @@
+{
+  "evidence": "simulation_only_assumed_noise_model",
+  "particle": {
+    "mass_kg": 1e-14,
+    "radius_um": 0.8802670561939339,
+    "eps": 5.7,
+    "beta": 0.6103896103896104
+  },
+  "assumed": {
+    "im_beta_pure": 2.8841288581548325e-06,
+    "im_beta_lossy": 0.0001,
+    "im_beta_silica": 0.1,
+    "dipole_e_um": 100
+  },
+  "reproduce": {
+    "budget": [
+      {
+        "config": "A",
+        "D_um": 18.5,
+        "floor_c_e3": 0.8337415970064996,
+        "log13_floor_c_e3": 0.83,
+        "net_c_e3": -0.09257604758708654,
+        "log13_net_c_e3": -0.09,
+        "floor_g_e3": 6.011280000000001
+      },
+      {
+        "config": "A",
+        "D_um": 21.0,
+        "floor_c_e3": 0.7010903201706725,
+        "log13_floor_c_e3": 0.7,
+        "net_c_e3": 1.4682867539080953,
+        "log13_net_c_e3": 1.47,
+        "floor_g_e3": 6.011280000000001
+      },
+      {
+        "config": "B",
+        "D_um": 18.75,
+        "floor_c_e3": 1.6269857380192632,
+        "log13_floor_c_e3": 1.63,
+        "net_c_e3": -17.706800390882876,
+        "log13_net_c_e3": -17.71,
+        "floor_g_e3": 11.935620000000002
+      },
+      {
+        "config": "B",
+        "D_um": 21.0,
+        "floor_c_e3": 1.392040904305819,
+        "log13_floor_c_e3": 1.39,
+        "net_c_e3": 1.781248921230892,
+        "log13_net_c_e3": 1.78,
+        "floor_g_e3": 11.935620000000002
+      }
+    ],
+    "floor_tolerance": [
+      {
+        "config": "A",
+        "tolerance_plus_pct": 24.20791896572154,
+        "tolerance_minus_pct": -24.261891399166032,
+        "log13_tolerance_pct": 24,
+        "within_pct": 96.786,
+        "log13_within_pct": 96.8,
+        "sd_um": 0.04645710081828017
+      },
+      {
+        "config": "B",
+        "tolerance_plus_pct": 24.985982597777294,
+        "tolerance_minus_pct": -25.04737976276421,
+        "log13_tolerance_pct": 25,
+        "within_pct": 97.0215,
+        "log13_within_pct": 97.0,
+        "sd_um": 0.04576314961801417
+      }
+    ],
+    "counterexample": [
+      {
+        "L_um": 5.5,
+        "model_A_um": 19.687297883620936,
+        "model_B_um": 19.68729806054253,
+        "difference_um": 1.769215955960135e-07,
+        "log12_um": 19.687298,
+        "difference_solved_um": 1.2434497875801753e-13,
+        "coefficients_solved": "0.249694 0.042998 0.246430",
+        "coefficients_log12": "0.249694 0.042998 0.246430"
+      },
+      {
+        "L_um": 7.75,
+        "model_A_um": 19.836711848058705,
+        "model_B_um": 19.83671198907097,
+        "difference_um": 1.410122649758705e-07,
+        "log12_um": 19.836712,
+        "difference_solved_um": 8.526512829121202e-14,
+        "coefficients_solved": "0.249694 0.042998 0.246430",
+        "coefficients_log12": "0.249694 0.042998 0.246430"
+      },
+      {
+        "L_um": 4.0,
+        "model_A_um": 19.685857240951808,
+        "model_B_um": 19.685857486927553,
+        "difference_um": 2.45975744661564e-07,
+        "log12_um": 19.685857,
+        "difference_solved_um": 1.4921397450962104e-13,
+        "coefficients_solved": "0.249694 0.042998 0.246430",
+        "coefficients_log12": "0.249694 0.042998 0.246430"
+      }
+    ],
+    "movement": [
+      {
+        "rho": 0.0,
+        "floor_error": true,
+        "false_positive_pct": 5.223,
+        "move_power_pct": 89.3365,
+        "log14_false_positive_pct": 5.19,
+        "log14_move_power_pct": 89.61
+      },
+      {
+        "rho": 0.5,
+        "floor_error": true,
+        "false_positive_pct": 4.8995,
+        "move_power_pct": 89.737,
+        "log14_false_positive_pct": 4.95,
+        "log14_move_power_pct": 90.0
+      },
+      {
+        "rho": 1.0,
+        "floor_error": true,
+        "false_positive_pct": 4.553999999999999,
+        "move_power_pct": 90.2615,
+        "log14_false_positive_pct": 4.65,
+        "log14_move_power_pct": 90.39
+      },
+      {
+        "rho": 0.0,
+        "floor_error": false,
+        "false_positive_pct": 4.894,
+        "move_power_pct": 89.8975
+      }
+    ]
+  },
+  "origins": [
+    {
+      "source": "残留気体（He、4 K）",
+      "knob": "圧力",
+      "value": 3.1192383255579594e-15,
+      "unit": "Pa",
+      "value_alt": 2.3396211546122246e-17,
+      "unit_alt": "Torr",
+      "L_power": 0,
+      "correlation": "なし（c = 0）",
+      "note": "回折も数えると半分の 1.56e-15 Pa。飽和の率を λ_th²Λ と置く流儀なら 3.72e-16 Pa"
+    },
+    {
+      "source": "残留気体（H₂、300 K の壁）",
+      "knob": "圧力",
+      "value": 1.9170803868636095e-14,
+      "unit": "Pa",
+      "value_alt": 1.43792854539128e-16,
+      "unit_alt": "Torr",
+      "L_power": 0,
+      "correlation": "なし（c = 0）"
+    },
+    {
+      "source": "迷光（1.55 μm）の散乱",
+      "knob": "強度",
+      "value": 5.264610722033478e-10,
+      "unit": "W/m²",
+      "value_alt": 0.02,
+      "unit_alt": "光子/s",
+      "L_power": 0,
+      "correlation": "なし（c = 0）",
+      "note": "散乱効率 2 と置いた目安"
+    },
+    {
+      "source": "熱光子の散乱",
+      "knob": "周囲温度",
+      "value": 9.417790142086506,
+      "unit": "K",
+      "L_power": 2,
+      "correlation": "正（D と温度で決まる）",
+      "note": "率は T⁹"
+    },
+    {
+      "source": "熱放射の放出・高純度（tan δ 1e-5）",
+      "knob": "粒子の内部温度",
+      "value": 11.116571664121986,
+      "unit": "K",
+      "L_power": 2,
+      "correlation": "なし（c = 0）",
+      "note": "率は T⁶。放射だけで 300 K からここまで冷えるのに 16 日",
+      "im_beta": 2.8841288581548325e-06,
+      "cooling_days_from_300K": 15.591589601974839
+    },
+    {
+      "source": "熱放射の放出・損失大（Im β 1e-4）",
+      "knob": "粒子の内部温度",
+      "value": 6.1561139313172175,
+      "unit": "K",
+      "L_power": 2,
+      "correlation": "なし（c = 0）",
+      "note": "率は T⁶。放射だけで 300 K からここまで冷えるのに 0.83 日",
+      "im_beta": 0.0001,
+      "cooling_days_from_300K": 0.8259681628956278
+    },
+    {
+      "source": "熱放射の放出・シリカ相当（Im β 0.1）",
+      "knob": "粒子の内部温度",
+      "value": 1.9467341558455773,
+      "unit": "K",
+      "L_power": 2,
+      "correlation": "なし（c = 0）",
+      "note": "率は T⁶。放射だけで 300 K からここまで冷えるのに 0.0026 日",
+      "im_beta": 0.1,
+      "cooling_days_from_300K": 0.0026493573072476884
+    },
+    {
+      "source": "白色の共通加速度",
+      "knob": "加速度 ASD",
+      "value": 2.9827795340232825e-16,
+      "unit": "m/s²/√Hz",
+      "value_alt": 2.9827795340232824e-30,
+      "unit_alt": "N/√Hz",
+      "L_power": 2,
+      "correlation": "+1（c = γ）"
+    },
+    {
+      "source": "残留電荷 1 e × 電場雑音",
+      "knob": "電場 ASD",
+      "value": 1.8617045528722163e-11,
+      "unit": "V/m/√Hz",
+      "L_power": 2,
+      "correlation": "電荷の符号の積（±1）"
+    },
+    {
+      "source": "永久双極子 100 e·μm × 電場勾配の雑音",
+      "knob": "勾配 ASD",
+      "value": 1.8617045528722163e-07,
+      "unit": "V/m²/√Hz",
+      "L_power": 2,
+      "correlation": "双極子の向きで −1〜+1"
+    }
+  ],
+  "origin_notes": {
+    "temp_for_legacy_c_K": 8.161322130449951,
+    "gamma_at_that_temp": 0.0055123095308034645,
+    "c_ratio_D20_over_D10": 0.7286700330789774,
+    "legacy_c_ratio_D20_over_D10": 0.5,
+    "gas_wavelength_nm": {
+      "He_4K": 0.43631355472249295,
+      "H2_300K": 0.07099159592767018
+    },
+    "gas_saturation_length_nm": 0.1507437804916627,
+    "gas_rate_at_1e15Pa": 0.00641182170535894,
+    "gas_rate_gabrielse": 0.04171188446576863,
+    "gas_rate_base": 0.0013905267643496385,
+    "convention_ratio": 8.377580409572781,
+    "johnson_50ohm_4K_V": 1.0509610839607717e-10,
+    "dipole_example": {
+      "gap_m": 0.01,
+      "field_asd": 1.0509610839607717e-08,
+      "gradient_asd": 1.0509610839607716e-06,
+      "rate_A": 0.19280004132401216,
+      "rate_one_charge_A": 1928.0004132401214
+    }
+  },
+  "no_calibration_levels": {
+    "A": {
+      "bias_per_c_um_s": 115.56558323555066,
+      "c_without_calibration": 0.00018705969427894838,
+      "legacy_floor_c": [
+        0.0008337415970064996,
+        0.0007010903201706726
+      ],
+      "accel_asd": 5.2617206342978736e-17,
+      "force_asd": 5.261720634297874e-31,
+      "field_asd_one_charge": 3.284107708624762e-12,
+      "gradient_asd_dipole_100eum": 3.284107708624762e-08,
+      "ambient_temp_K": 6.588220923022372
+    },
+    "B": {
+      "bias_per_c_um_s": 60.45660850725554,
+      "c_without_calibration": 0.00037812765488977156,
+      "legacy_floor_c": [
+        0.0016269857380192632,
+        0.001392040904305819
+      ],
+      "accel_asd": 5.309063055189077e-17,
+      "force_asd": 5.309063055189077e-31,
+      "field_asd_one_charge": 3.3136565235847007e-12,
+      "gradient_asd_dipole_100eum": 3.3136565235847005e-08,
+      "ambient_temp_K": 6.606151372472941
+    }
+  },
+  "performance": [
+    {
+      "scenario": "仮置き（γ 0.020・c 0.005、L² 換算）",
+      "config": "A",
+      "main_shots": 450000,
+      "within_pct": 96.83975000000001,
+      "sd_um": 0.04639390242284534,
+      "mean_bias_um": -0.00019580687438569555,
+      "shots_for_same_sd": 450000.0,
+      "within_pct_if_sensor_saw_all": 96.83024999999999,
+      "separability_left": 0.24803576044334524,
+      "separability_right": 0.23880065529989708
+    },
+    {
+      "scenario": "仮置き（γ 0.020・c 0.005、L² 換算）",
+      "config": "B",
+      "main_shots": 1200000,
+      "within_pct": 96.98649999999999,
+      "sd_um": 0.04578843487860589,
+      "mean_bias_um": -0.0011487135504939516,
+      "shots_for_same_sd": 1200000.0,
+      "within_pct_if_sensor_saw_all": 96.99600000000001,
+      "separability_left": 1.4604989403106263,
+      "separability_right": 1.122042818528843
+    },
+    {
+      "scenario": "冷たい装置（He 4 K・1e-15 Pa、周囲 4 K）",
+      "config": "A",
+      "main_shots": 450000,
+      "within_pct": 97.09025,
+      "sd_um": 0.04569245994814767,
+      "mean_bias_um": -0.00010424504722017502,
+      "shots_for_same_sd": 436495.51327487256,
+      "within_pct_if_sensor_saw_all": 96.70575,
+      "separability_left": 0.25062803768795805,
+      "separability_right": 0.24097056197617575
+    },
+    {
+      "scenario": "冷たい装置（He 4 K・1e-15 Pa、周囲 4 K）",
+      "config": "B",
+      "main_shots": 1200000,
+      "within_pct": 97.80725,
+      "sd_um": 0.04326781334817217,
+      "mean_bias_um": -0.0012485902065080268,
+      "shots_for_same_sd": 1071518.1785170143,
+      "within_pct_if_sensor_saw_all": 97.77,
+      "separability_left": 1.3589185792264677,
+      "separability_right": 1.0393366920789733
+    },
+    {
+      "scenario": "気体だけで γ 0.020（He 4 K・3.1e-15 Pa）",
+      "config": "A",
+      "main_shots": 450000,
+      "within_pct": 94.25175,
+      "sd_um": 0.052504534388332025,
+      "mean_bias_um": -0.0003979350512537394,
+      "shots_for_same_sd": 576347.3853736614,
+      "within_pct_if_sensor_saw_all": 91.25824999999999,
+      "separability_left": 0.3339631129495893,
+      "separability_right": 0.3224960629948333
+    },
+    {
+      "scenario": "気体だけで γ 0.020（He 4 K・3.1e-15 Pa）",
+      "config": "B",
+      "main_shots": 1200000,
+      "within_pct": 95.6195,
+      "sd_um": 0.04947602392130913,
+      "mean_bias_um": -0.0014820586776949085,
+      "shots_for_same_sd": 1401068.0511920073,
+      "within_pct_if_sensor_saw_all": 95.21075,
+      "separability_left": 1.6205080317652778,
+      "separability_right": 1.252376634205738
+    },
+    {
+      "scenario": "真空が Gabrielse (1990) の上限（5e-17 Torr）",
+      "config": "A",
+      "main_shots": 450000,
+      "within_pct": 87.4345,
+      "sd_um": 0.06545043303649375,
+      "mean_bias_um": -0.00028706101114117644,
+      "shots_for_same_sd": 895603.4397423834,
+      "within_pct_if_sensor_saw_all": 77.0465,
+      "separability_left": 0.4998878140194399,
+      "separability_right": 0.4850844671513081
+    },
+    {
+      "scenario": "真空が Gabrielse (1990) の上限（5e-17 Torr）",
+      "config": "B",
+      "main_shots": 1200000,
+      "within_pct": 89.6695,
+      "sd_um": 0.061782149966694726,
+      "mean_bias_um": -0.002381792053480325,
+      "shots_for_same_sd": 2184719.488959425,
+      "within_pct_if_sensor_saw_all": 88.3345,
+      "separability_left": 2.122236791631341,
+      "separability_right": 1.6619831429719814
+    },
+    {
+      "scenario": "真空が BASE (2017) の上限（2.7e-18 mbar）",
+      "config": "A",
+      "main_shots": 450000,
+      "within_pct": 97.74249999999999,
+      "sd_um": 0.043476390465055866,
+      "mean_bias_um": -0.00013125832278859662,
+      "shots_for_same_sd": 395182.4645535123,
+      "within_pct_if_sensor_saw_all": 97.747,
+      "separability_left": 0.2234210424911935,
+      "separability_right": 0.21438668160682808
+    },
+    {
+      "scenario": "真空が BASE (2017) の上限（2.7e-18 mbar）",
+      "config": "B",
+      "main_shots": 1200000,
+      "within_pct": 98.41149999999999,
+      "sd_um": 0.04116670335849533,
+      "mean_bias_um": -0.0011276239500155327,
+      "shots_for_same_sd": 969977.8748873231,
+      "within_pct_if_sensor_saw_all": 98.34575,
+      "separability_left": 1.2711987032058578,
+      "separability_right": 0.968017848249887
+    },
+    {
+      "scenario": "周囲 8 K（気体 1e-15 Pa）",
+      "config": "A",
+      "main_shots": 450000,
+      "within_pct": 96.51475,
+      "sd_um": 0.04718974269203308,
+      "mean_bias_um": 3.5388311125927885e-07,
+      "shots_for_same_sd": 465571.00240925496,
+      "within_pct_if_sensor_saw_all": 95.834,
+      "separability_left": 0.26769799505851816,
+      "separability_right": 0.25810541143454513
+    },
+    {
+      "scenario": "周囲 8 K（気体 1e-15 Pa）",
+      "config": "B",
+      "main_shots": 1200000,
+      "within_pct": 97.0985,
+      "sd_um": 0.0456215145293576,
+      "mean_bias_um": -0.0012259739335771513,
+      "shots_for_same_sd": 1191266.8202008363,
+      "within_pct_if_sensor_saw_all": 96.89325,
+      "separability_left": 1.4709151267060685,
+      "separability_right": 1.1305746269333452
+    },
+    {
+      "scenario": "共通の力が仮置きの c を作る（気体 1e-15 Pa）",
+      "config": "A",
+      "main_shots": 450000,
+      "within_pct": 96.90174999999999,
+      "sd_um": 0.046156330641122505,
+      "mean_bias_um": -0.00011101471276298014,
+      "shots_for_same_sd": 445403.1209626046,
+      "within_pct_if_sensor_saw_all": 96.5485,
+      "separability_left": 0.2548504001481357,
+      "separability_right": 0.24546867769253003
+    },
+    {
+      "scenario": "共通の力が仮置きの c を作る（気体 1e-15 Pa）",
+      "config": "B",
+      "main_shots": 1200000,
+      "within_pct": 97.72825,
+      "sd_um": 0.043579145974671336,
+      "mean_bias_um": -0.0011825431239120832,
+      "shots_for_same_sd": 1086993.828596788,
+      "within_pct_if_sensor_saw_all": 97.5835,
+      "separability_left": 1.3876705248385093,
+      "separability_right": 1.0628568133977645
+    }
+  ],
+  "pressure_scan": [
+    {
+      "level": "BASE の上限",
+      "gas_rate": 0.0013905267643496385,
+      "pressure_Pa_at_4K": 2.1686921880367467e-16,
+      "within_pct_A": 97.7815,
+      "sd_um_A": 0.04353253938410009,
+      "contrast_A": 0.9861909640318399,
+      "within_pct_B": 98.40025,
+      "sd_um_B": 0.04113619902565961,
+      "contrast_B": 0.9861909640318399
+    },
+    {
+      "level": "5e-16 Pa",
+      "gas_rate": 0.00320591085267947,
+      "pressure_Pa_at_4K": 5e-16,
+      "within_pct_A": 97.53725,
+      "sd_um_A": 0.04425886419874256,
+      "contrast_A": 0.9684493367737994,
+      "within_pct_B": 98.22225,
+      "sd_um_B": 0.04190557276585798,
+      "contrast_B": 0.9684493367737994
+    },
+    {
+      "level": "1e-15 Pa",
+      "gas_rate": 0.00641182170535894,
+      "pressure_Pa_at_4K": 1e-15,
+      "within_pct_A": 97.0555,
+      "sd_um_A": 0.04576465864347245,
+      "contrast_A": 0.9378941178976119,
+      "within_pct_B": 97.84049999999999,
+      "sd_um_B": 0.04327879449248407,
+      "contrast_B": 0.9378941178976119
+    },
+    {
+      "level": "2e-15 Pa",
+      "gas_rate": 0.01282364341071788,
+      "pressure_Pa_at_4K": 2e-15,
+      "within_pct_A": 95.93350000000001,
+      "sd_um_A": 0.04874337569073855,
+      "contrast_A": 0.8796453763869396,
+      "within_pct_B": 96.88375,
+      "sd_um_B": 0.04616273721741113,
+      "contrast_B": 0.8796453763869396
+    },
+    {
+      "level": "3.1e-15 Pa",
+      "gas_rate": 0.02,
+      "pressure_Pa_at_4K": 3.1192383255579594e-15,
+      "within_pct_A": 94.3175,
+      "sd_um_A": 0.05243867257127072,
+      "contrast_A": 0.8187307530779818,
+      "within_pct_B": 95.568,
+      "sd_um_B": 0.049572989776496455,
+      "contrast_B": 0.8187307530779818
+    },
+    {
+      "level": "Gabrielse の上限",
+      "gas_rate": 0.04171188446576863,
+      "pressure_Pa_at_4K": 6.505465432843559e-15,
+      "within_pct_A": 87.45349999999999,
+      "sd_um_A": 0.06548178897913863,
+      "contrast_A": 0.6589426034823206,
+      "within_pct_B": 89.65575,
+      "sd_um_B": 0.06177368120290281,
+      "contrast_B": 0.6589426034823206
+    }
+  ],
+  "measure_gas": [
+    {
+      "gas": "BASE の上限",
+      "gas_rate": 0.0013905267643496385,
+      "L_small_um": 0.1,
+      "dp_self_rate": 2.9496647176371352e-05,
+      "radiation_rate": 9.519737302761626e-09,
+      "contamination_pct": 2.121941674921619,
+      "visibility": 0.9929249819625149,
+      "shots_10pct": 29586.045020926613,
+      "shots_5pct": 118344.18008370645,
+      "hours_10pct": 41.09172919573141,
+      "pressure_Pa": 2.1686921880367467e-16
+    },
+    {
+      "gas": "BASE の上限",
+      "gas_rate": 0.0013905267643496385,
+      "L_small_um": 0.3,
+      "dp_self_rate": 0.00026545394749062174,
+      "radiation_rate": 8.567763572485463e-08,
+      "contamination_pct": 19.096333269826836,
+      "visibility": 0.9917538555747796,
+      "shots_10pct": 34544.594161229026,
+      "shots_5pct": 138178.3766449161,
+      "hours_10pct": 47.978603001706986,
+      "pressure_Pa": 2.1686921880367467e-16
+    },
+    {
+      "gas": "BASE の上限",
+      "gas_rate": 0.0013905267643496385,
+      "L_small_um": 1.0,
+      "dp_self_rate": 0.002947482796121849,
+      "radiation_rate": 9.519737302761628e-07,
+      "contamination_pct": 212.0372541862676,
+      "visibility": 0.9785388320292941,
+      "shots_10pct": 91736.69486222109,
+      "shots_5pct": 366946.77944888436,
+      "hours_10pct": 127.41207619752929,
+      "pressure_Pa": 2.1686921880367467e-16
+    },
+    {
+      "gas": "1e-15 Pa",
+      "gas_rate": 0.00641182170535894,
+      "L_small_um": 0.1,
+      "dp_self_rate": 2.9496647176371352e-05,
+      "radiation_rate": 9.519737302761626e-09,
+      "contamination_pct": 0.4601838333872125,
+      "visibility": 0.9683064711737077,
+      "shots_10pct": 6473.434612844265,
+      "shots_5pct": 25893.73845137706,
+      "hours_10pct": 8.990881406728144,
+      "pressure_Pa": 1e-15
+    },
+    {
+      "gas": "1e-15 Pa",
+      "gas_rate": 0.00641182170535894,
+      "L_small_um": 0.3,
+      "dp_self_rate": 0.00026545394749062174,
+      "radiation_rate": 8.567763572485463e-08,
+      "contamination_pct": 4.141406878241968,
+      "visibility": 0.967164381609635,
+      "shots_10pct": 6718.655612510248,
+      "shots_5pct": 26874.62245004099,
+      "hours_10pct": 9.331466128486456,
+      "pressure_Pa": 1e-15
+    },
+    {
+      "gas": "1e-15 Pa",
+      "gas_rate": 0.00641182170535894,
+      "L_small_um": 1.0,
+      "dp_self_rate": 0.002947482796121849,
+      "radiation_rate": 9.519737302761628e-07,
+      "contamination_pct": 45.98435367265205,
+      "visibility": 0.9542770104101364,
+      "shots_10pct": 9547.044262106076,
+      "shots_5pct": 38188.1770484243,
+      "hours_10pct": 13.259783697369551,
+      "pressure_Pa": 1e-15
+    },
+    {
+      "gas": "3.1e-15 Pa",
+      "gas_rate": 0.02,
+      "L_small_um": 0.1,
+      "dp_self_rate": 2.9496647176371352e-05,
+      "radiation_rate": 9.519737302761626e-09,
+      "contamination_pct": 0.14753083456837057,
+      "visibility": 0.9047039364630941,
+      "shots_10pct": 2217.6320047042054,
+      "shots_5pct": 8870.528018816822,
+      "hours_10pct": 3.0800444509780633,
+      "pressure_Pa": 3.1192383255579594e-15
+    },
+    {
+      "gas": "3.1e-15 Pa",
+      "gas_rate": 0.02,
+      "L_small_um": 0.3,
+      "dp_self_rate": 0.00026545394749062174,
+      "radiation_rate": 8.567763572485463e-08,
+      "contamination_pct": 1.327698125631733,
+      "visibility": 0.9036368642548938,
+      "shots_10pct": 2246.503764138584,
+      "shots_5pct": 8986.015056554335,
+      "hours_10pct": 3.1201441168591444,
+      "pressure_Pa": 3.1192383255579594e-15
+    },
+    {
+      "gas": "3.1e-15 Pa",
+      "gas_rate": 0.02,
+      "L_small_um": 1.0,
+      "dp_self_rate": 0.002947482796121849,
+      "radiation_rate": 9.519737302761628e-07,
+      "contamination_pct": 14.742173849260626,
+      "visibility": 0.8915959910376415,
+      "shots_10pct": 2579.511772381287,
+      "shots_5pct": 10318.047089525147,
+      "hours_10pct": 3.582655239418454,
+      "pressure_Pa": 3.1192383255579594e-15
+    },
+    {
+      "gas": "Gabrielse の上限",
+      "gas_rate": 0.04171188446576863,
+      "L_small_um": 0.1,
+      "dp_self_rate": 2.9496647176371352e-05,
+      "radiation_rate": 9.519737302761626e-09,
+      "contamination_pct": 0.0707380337560359,
+      "visibility": 0.8116330472937138,
+      "shots_10pct": 1190.9564261427427,
+      "shots_5pct": 4763.825704570971,
+      "hours_10pct": 1.6541061474204757,
+      "pressure_Pa": 6.505465432843559e-15
+    },
+    {
+      "gas": "Gabrielse の上限",
+      "gas_rate": 0.04171188446576863,
+      "L_small_um": 0.3,
+      "dp_self_rate": 0.00026545394749062174,
+      "radiation_rate": 8.567763572485463e-08,
+      "contamination_pct": 0.6366042400799824,
+      "visibility": 0.8106757495158242,
+      "shots_10pct": 1199.2036377166253,
+      "shots_5pct": 4796.814550866501,
+      "hours_10pct": 1.6655606079397574,
+      "pressure_Pa": 6.505465432843559e-15
+    },
+    {
+      "gas": "Gabrielse の上限",
+      "gas_rate": 0.04171188446576863,
+      "L_small_um": 1.0,
+      "dp_self_rate": 0.002947482796121849,
+      "radiation_rate": 9.519737302761628e-07,
+      "contamination_pct": 7.068572440719609,
+      "visibility": 0.79987357409963,
+      "shots_10pct": 1294.3273002013107,
+      "shots_5pct": 5177.309200805243,
+      "hours_10pct": 1.7976768058351535,
+      "pressure_Pa": 6.505465432843559e-15
+    }
+  ],
+  "far_tail": [
+    {
+      "D_um": 100.0,
+      "newton_u_A": -0.0019080077637267162,
+      "newton_u_B": -0.003799764523409115,
+      "scatter_coherence_4K": -0.1671632214194938
+    },
+    {
+      "D_um": 300.0,
+      "newton_u_A": -7.047718041177509e-05,
+      "newton_u_B": -0.00013998137249891617,
+      "scatter_coherence_4K": -0.0568800182518167
+    },
+    {
+      "D_um": 600.0,
+      "newton_u_A": -8.807430175484464e-06,
+      "newton_u_B": -1.7488926253602053e-05,
+      "scatter_coherence_4K": -0.003732308144970711
+    },
+    {
+      "D_um": 1000.0,
+      "newton_u_A": -1.9023027724493424e-06,
+      "newton_u_B": -3.777205331494865e-06,
+      "scatter_coherence_4K": -0.0004910504828112067
+    }
+  ],
+  "measure_amplified": [
+    {
+      "gas": "1e-15 Pa",
+      "L_um": 5.5,
+      "base_rate": 0.09368369258364104,
+      "best_added_rate": 0.20553851070748336,
+      "shots_each_10pct": 1939.2867087145482,
+      "shots_each_5pct": 7757.146834858193,
+      "charges_if_one_charge_gives_budget": 33.791724061396664
+    },
+    {
+      "gas": "1e-15 Pa",
+      "L_um": 7.75,
+      "base_rate": 0.17594931001622197,
+      "best_added_rate": 0.21524122144778662,
+      "shots_each_10pct": 4645.371940615942,
+      "shots_each_5pct": 18581.487762463767,
+      "charges_if_one_charge_gives_budget": 34.58011803911049
+    },
+    {
+      "gas": "3.1e-15 Pa",
+      "L_um": 5.5,
+      "base_rate": 0.1072718708782821,
+      "best_added_rate": 0.20789975314125422,
+      "shots_each_10pct": 2248.7893033836863,
+      "shots_each_5pct": 8995.157213534745,
+      "charges_if_one_charge_gives_budget": 33.98527075899975
+    },
+    {
+      "gas": "3.1e-15 Pa",
+      "L_um": 7.75,
+      "base_rate": 0.189537488310863,
+      "best_added_rate": 0.2161163049826778,
+      "shots_each_10pct": 5346.520453526481,
+      "shots_each_5pct": 21386.081814105924,
+      "charges_if_one_charge_gives_budget": 34.65034110644013
+    }
+  ],
+  "cooling": [
+    {
+      "material": "高純度（tan δ 1e-5）",
+      "im_beta": 2.8841288581548325e-06,
+      "internal_temp_K": 20.0,
+      "emission_rate_L10": 0.6782420897066658,
+      "emission_rate_A": 0.20385515545059432,
+      "days_from_300K": 8.399756048068502
+    },
+    {
+      "material": "高純度（tan δ 1e-5）",
+      "im_beta": 2.8841288581548325e-06,
+      "internal_temp_K": 10.0,
+      "emission_rate_L10": 0.010597532651666653,
+      "emission_rate_A": 0.0031852368039155363,
+      "days_from_300K": 17.39949467099904
+    },
+    {
+      "material": "高純度（tan δ 1e-5）",
+      "im_beta": 2.8841288581548325e-06,
+      "internal_temp_K": 6.0,
+      "emission_rate_L10": 0.0004944384833961594,
+      "emission_rate_A": 0.0001486104083234833,
+      "days_from_300K": 29.399146168239753
+    },
+    {
+      "material": "高純度（tan δ 1e-5）",
+      "im_beta": 2.8841288581548325e-06,
+      "internal_temp_K": 4.5,
+      "emission_rate_L10": 8.799942734272469e-05,
+      "emission_rate_A": 2.644945987983871e-05,
+      "days_from_300K": 39.39885574927368
+    },
+    {
+      "material": "損失大（Im β 1e-4）",
+      "im_beta": 0.0001,
+      "internal_temp_K": 20.0,
+      "emission_rate_L10": 23.516358771174392,
+      "emission_rate_A": 7.068170857699261,
+      "days_from_300K": 0.24225978819694963
+    },
+    {
+      "material": "損失大（Im β 1e-4）",
+      "im_beta": 0.0001,
+      "internal_temp_K": 10.0,
+      "emission_rate_L10": 0.3674431057995999,
+      "emission_rate_A": 0.11044016965155096,
+      "days_from_300K": 0.5018238469793957
+    },
+    {
+      "material": "損失大（Im β 1e-4）",
+      "im_beta": 0.0001,
+      "internal_temp_K": 6.0,
+      "emission_rate_L10": 0.017143425544186134,
+      "emission_rate_A": 0.005152696555262762,
+      "days_from_300K": 0.8479092586893235
+    },
+    {
+      "material": "損失大（Im β 1e-4）",
+      "im_beta": 0.0001,
+      "internal_temp_K": 4.5,
+      "emission_rate_L10": 0.0030511614310819567,
+      "emission_rate_A": 0.0009170692843717174,
+      "days_from_300K": 1.136313768447597
+    },
+    {
+      "material": "シリカ相当（Im β 0.1）",
+      "im_beta": 0.1,
+      "internal_temp_K": 20.0,
+      "emission_rate_L10": 23516.358771174393,
+      "emission_rate_A": 7068.170857699261,
+      "days_from_300K": 0.0002422597881969496
+    },
+    {
+      "material": "シリカ相当（Im β 0.1）",
+      "im_beta": 0.1,
+      "internal_temp_K": 10.0,
+      "emission_rate_L10": 367.4431057995999,
+      "emission_rate_A": 110.44016965155096,
+      "days_from_300K": 0.0005018238469793956
+    },
+    {
+      "material": "シリカ相当（Im β 0.1）",
+      "im_beta": 0.1,
+      "internal_temp_K": 6.0,
+      "emission_rate_L10": 17.143425544186133,
+      "emission_rate_A": 5.152696555262762,
+      "days_from_300K": 0.0008479092586893235
+    },
+    {
+      "material": "シリカ相当（Im β 0.1）",
+      "im_beta": 0.1,
+      "internal_temp_K": 4.5,
+      "emission_rate_L10": 3.051161431081957,
+      "emission_rate_A": 0.9170692843717174,
+      "days_from_300K": 0.0011363137684475967
+    }
+  ]
+}

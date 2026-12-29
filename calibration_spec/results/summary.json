@@ -1,0 +1,967 @@
+{
+  "evidence": "simulation_only_assumed_noise_model",
+  "dc_ref_per_s": 0.00018,
+  "base_hardware": {
+    "jitter": 1e-08,
+    "white": 0.1,
+    "eps": 1e-07,
+    "vib": 1.0,
+    "floor": 1.0
+  },
+  "quiet_hardware": {
+    "jitter": 3e-09,
+    "white": 0.03,
+    "eps": 1e-07,
+    "vib": 1.0,
+    "floor": 1.0
+  },
+  "reproduce": {
+    "nodes_um": {
+      "5.5": 19.57772822774292,
+      "7.75": 19.77994320266419,
+      "10.0": 20.05012196038395
+    },
+    "log9": [
+      {
+        "dc_per_s": 0.0,
+        "within_pct": 96.8065,
+        "log9_pct": 96.84,
+        "sd_um": 0.04639693530912792
+      },
+      {
+        "dc_per_s": 0.0001,
+        "within_pct": 96.3022,
+        "log9_pct": 96.34,
+        "sd_um": 0.046376228856630695
+      },
+      {
+        "dc_per_s": 0.00018,
+        "within_pct": 95.12190000000001,
+        "log9_pct": 95.1,
+        "sd_um": 0.046441672930870974
+      },
+      {
+        "dc_per_s": 0.00019,
+        "within_pct": 94.95320000000001,
+        "log9_pct": 94.91,
+        "sd_um": 0.04637968624820084
+      },
+      {
+        "dc_per_s": 0.0005,
+        "within_pct": 81.70190000000001,
+        "log9_pct": 81.67,
+        "sd_um": 0.04663844210862301
+      },
+      {
+        "dc_per_s": 0.001,
+        "within_pct": 36.2149,
+        "log9_pct": 36.13,
+        "sd_um": 0.04715147872651921
+      }
+    ],
+    "log11": [
+      {
+        "dc_A": 0.0,
+        "dc_B": 0.0,
+        "false_positive_pct": 4.06,
+        "move_power_pct": 91.16125000000001
+      },
+      {
+        "dc_A": 0.0,
+        "dc_B": 0.00018,
+        "false_positive_pct": 7.555000000000001,
+        "move_power_pct": 95.45
+      },
+      {
+        "dc_A": 0.0,
+        "dc_B": -0.00018,
+        "false_positive_pct": 2.00875,
+        "move_power_pct": 85.34375
+      },
+      {
+        "dc_A": 0.00018,
+        "dc_B": 0.00018,
+        "false_positive_pct": 2.0324999999999998,
+        "move_power_pct": 85.62375
+      },
+      {
+        "dc_A": -0.00018,
+        "dc_B": -0.00018,
+        "false_positive_pct": 7.628749999999999,
+        "move_power_pct": 94.98625000000001
+      },
+      {
+        "dc_A": -0.00018,
+        "dc_B": 0.00018,
+        "false_positive_pct": 20.333750000000002,
+        "move_power_pct": 98.845
+      },
+      {
+        "dc_A": 0.00018,
+        "dc_B": -0.00018,
+        "false_positive_pct": 0.42125,
+        "move_power_pct": 66.31
+      }
+    ]
+  },
+  "recommended_sd": {
+    "A": {
+      "vib": 0.04,
+      "jitter": 0.04,
+      "white": 0.1,
+      "floor": 0.1,
+      "dD": 0.07,
+      "phase": 0.03
+    },
+    "B": {
+      "vib": 0.04,
+      "jitter": 0.008,
+      "white": 0.02,
+      "floor": 0.1,
+      "dD": 0.01,
+      "phase": 0.05
+    },
+    "A_quiet": {
+      "vib": 0.04,
+      "jitter": 0.3,
+      "white": 0.3,
+      "floor": 0.1,
+      "dD": 0.3,
+      "phase": 0.03
+    },
+    "B_quiet": {
+      "vib": 0.07,
+      "jitter": 0.1,
+      "white": 0.3,
+      "floor": 0.1,
+      "dD": 0.2,
+      "phase": 0.07
+    }
+  },
+  "limits": [
+    {
+      "hardware": "基準",
+      "config": "A",
+      "main_shots": 450000,
+      "cal_per_point": 5000,
+      "baseline_within_pct": 96.8224,
+      "sd_um": 0.046400740619649404,
+      "k_left": 62.76144427879159,
+      "k_right": 52.69834605412526,
+      "bias_limit_um": 0.021634863764705203,
+      "dc_limit_fixed": 0.00018738007147183638,
+      "random_limit_um": 0.021216714783822577,
+      "dc_limit_random": 0.00018375847316755284,
+      "cal_stat_sigma_um": 0.009454801941014921,
+      "separability_left": 0.24803576044334524,
+      "separability_right": 0.23880065529989708
+    },
+    {
+      "hardware": "基準",
+      "config": "B",
+      "main_shots": 1200000,
+      "cal_per_point": 20000,
+      "baseline_within_pct": 96.9753,
+      "sd_um": 0.04585434165950969,
+      "k_left": 31.403077773539675,
+      "k_right": 29.02668642548178,
+      "bias_limit_um": 0.02288925222743364,
+      "dc_limit_fixed": 0.0003787744753073898,
+      "random_limit_um": 0.022373132709636607,
+      "dc_limit_random": 0.0003702336589623644,
+      "cal_stat_sigma_um": 0.009235436892616156,
+      "separability_left": 1.4604989403106263,
+      "separability_right": 1.122042818528843
+    },
+    {
+      "hardware": "時刻ずれ 3 ns・位置雑音 0.03 pm/√Hz",
+      "config": "A",
+      "main_shots": 450000,
+      "cal_per_point": 5000,
+      "baseline_within_pct": 96.9584,
+      "sd_um": 0.04606989913262597,
+      "k_left": 62.76144427879159,
+      "k_right": 52.69834605412526,
+      "bias_limit_um": 0.022401944722820276,
+      "dc_limit_fixed": 0.0001940237779596385,
+      "random_limit_um": 0.021925832029360406,
+      "dc_limit_random": 0.00018990015455717913,
+      "cal_stat_sigma_um": 0.008318843492308216,
+      "separability_left": 0.23822509794198313,
+      "separability_right": 0.23800183336455943
+    },
+    {
+      "hardware": "時刻ずれ 3 ns・位置雑音 0.03 pm/√Hz",
+      "config": "B",
+      "main_shots": 1200000,
+      "cal_per_point": 20000,
+      "baseline_within_pct": 99.41250000000001,
+      "sd_um": 0.035958156155544915,
+      "k_left": 31.403077773539675,
+      "k_right": 29.02668642548178,
+      "bias_limit_um": 0.04083844386801335,
+      "dc_limit_fixed": 0.0006758001526121237,
+      "random_limit_um": 0.0361965291452579,
+      "dc_limit_random": 0.0005989851131314531,
+      "cal_stat_sigma_um": 0.004534752722545255,
+      "separability_left": 1.1276806601929665,
+      "separability_right": 1.1020855344578235
+    }
+  ],
+  "confirm": [
+    {
+      "config": "A",
+      "hardware": "基準",
+      "case": "ずれなし",
+      "within_pct": 96.83075,
+      "mean_bias_um": -0.00020253908086331762,
+      "sd_um": 0.04632205936246967,
+      "invalid_pct": 0.0
+    },
+    {
+      "config": "A",
+      "hardware": "基準",
+      "case": "均等割り（丸める前）",
+      "within_pct": 94.79575,
+      "mean_bias_um": -0.004060794178069926,
+      "sd_um": 0.05122856779925678,
+      "invalid_pct": 0.0,
+      "vib": 0.04416700439336981,
+      "jitter": 0.046301838458314946,
+      "white": 0.16574015194778727,
+      "floor": 0.10405334093630464,
+      "dD": 0.0704389422668981,
+      "phase": 0.0387173960285134
+    },
+    {
+      "config": "A",
+      "hardware": "基準",
+      "case": "均等割り（1 桁に丸めた推奨値）",
+      "within_pct": 95.43724999999999,
+      "mean_bias_um": -0.0027831373668565362,
+      "sd_um": 0.049961700210526275,
+      "invalid_pct": 0.0,
+      "vib": 0.04,
+      "jitter": 0.04,
+      "white": 0.1,
+      "floor": 0.1,
+      "dD": 0.07,
+      "phase": 0.03
+    },
+    {
+      "config": "A",
+      "hardware": "基準",
+      "case": "推奨値の 2 倍",
+      "within_pct": 89.87,
+      "mean_bias_um": -0.010354323202680149,
+      "sd_um": 0.06035280020743618,
+      "invalid_pct": 0.0,
+      "vib": 0.08,
+      "jitter": 0.08,
+      "white": 0.2,
+      "floor": 0.2,
+      "dD": 0.14,
+      "phase": 0.06
+    },
+    {
+      "config": "B",
+      "hardware": "基準",
+      "case": "ずれなし",
+      "within_pct": 97.01475,
+      "mean_bias_um": -0.0011540668698124534,
+      "sd_um": 0.045820079488664074,
+      "invalid_pct": 0.0
+    },
+    {
+      "config": "B",
+      "hardware": "基準",
+      "case": "均等割り（丸める前）",
+      "within_pct": 94.65825,
+      "mean_bias_um": -0.006098780485778832,
+      "sd_um": 0.051317227783815283,
+      "invalid_pct": 0.0,
+      "vib": 0.04481141925538868,
+      "jitter": 0.00889105980763095,
+      "white": 0.023020881814919902,
+      "floor": 0.1070411849557515,
+      "dD": 0.010201792467913263,
+      "phase": 0.055047221339793166
+    },
+    {
+      "config": "B",
+      "hardware": "基準",
+      "case": "均等割り（1 桁に丸めた推奨値）",
+      "within_pct": 95.1445,
+      "mean_bias_um": -0.0053014528882506795,
+      "sd_um": 0.050281723188056744,
+      "invalid_pct": 0.0,
+      "vib": 0.04,
+      "jitter": 0.008,
+      "white": 0.02,
+      "floor": 0.1,
+      "dD": 0.01,
+      "phase": 0.05
+    },
+    {
+      "config": "B",
+      "hardware": "基準",
+      "case": "推奨値の 2 倍",
+      "within_pct": 87.38074999999999,
+      "mean_bias_um": -0.017750977909157584,
+      "sd_um": 0.06399959085475317,
+      "invalid_pct": 0.0,
+      "vib": 0.08,
+      "jitter": 0.016,
+      "white": 0.04,
+      "floor": 0.2,
+      "dD": 0.02,
+      "phase": 0.1
+    },
+    {
+      "config": "B",
+      "hardware": "時刻ずれ 3 ns・位置雑音 0.03 pm/√Hz",
+      "case": "ずれなし",
+      "within_pct": 99.417,
+      "mean_bias_um": -2.9119120272369514e-05,
+      "sd_um": 0.035913089634148174,
+      "invalid_pct": 0.0
+    },
+    {
+      "config": "B",
+      "hardware": "時刻ずれ 3 ns・位置雑音 0.03 pm/√Hz",
+      "case": "均等割り（丸める前）",
+      "within_pct": 94.6855,
+      "mean_bias_um": -0.005184418856535089,
+      "sd_um": 0.051290515275194765,
+      "invalid_pct": 0.0,
+      "vib": 0.07384799765502316,
+      "jitter": 0.15908313798437487,
+      "white": 0.4119007404653488,
+      "floor": 0.17237093404253778,
+      "dD": 0.18974888648825305,
+      "phase": 0.07352824357502451
+    },
+    {
+      "config": "B",
+      "hardware": "時刻ずれ 3 ns・位置雑音 0.03 pm/√Hz",
+      "case": "均等割り（1 桁に丸めた推奨値）",
+      "within_pct": 96.47725,
+      "mean_bias_um": -0.006304172289642196,
+      "sd_um": 0.04679602591999925,
+      "invalid_pct": 0.0,
+      "vib": 0.07,
+      "jitter": 0.1,
+      "white": 0.3,
+      "floor": 0.1,
+      "dD": 0.2,
+      "phase": 0.07
+    },
+    {
+      "config": "B",
+      "hardware": "時刻ずれ 3 ns・位置雑音 0.03 pm/√Hz",
+      "case": "推奨値の 2 倍",
+      "within_pct": 80.78675,
+      "mean_bias_um": -0.025500910725426706,
+      "sd_um": 0.07589144540310849,
+      "invalid_pct": 0.006,
+      "vib": 0.14,
+      "jitter": 0.2,
+      "white": 0.6,
+      "floor": 0.2,
+      "dD": 0.4,
+      "phase": 0.14
+    },
+    {
+      "config": "A",
+      "hardware": "時刻ずれ 3 ns・位置雑音 0.03 pm/√Hz",
+      "case": "ずれなし",
+      "within_pct": 96.97375000000001,
+      "mean_bias_um": -0.00015250280972090025,
+      "sd_um": 0.04600397358258596,
+      "invalid_pct": 0.0
+    },
+    {
+      "config": "A",
+      "hardware": "時刻ずれ 3 ns・位置雑音 0.03 pm/√Hz",
+      "case": "均等割り（丸める前）",
+      "within_pct": 94.39750000000001,
+      "mean_bias_um": 0.0064212694979364215,
+      "sd_um": 0.05189500906882249,
+      "invalid_pct": 0.0,
+      "vib": 0.046706403160509447,
+      "jitter": 0.5316150985747483,
+      "white": 1.902947488679983,
+      "floor": 0.10752206833820986,
+      "dD": 1.0926450842712556,
+      "phase": 0.0393977952658845
+    },
+    {
+      "config": "A",
+      "hardware": "時刻ずれ 3 ns・位置雑音 0.03 pm/√Hz",
+      "case": "均等割り（1 桁に丸めた推奨値）",
+      "within_pct": 96.22524999999999,
+      "mean_bias_um": -0.0018210760197785447,
+      "sd_um": 0.04799317466355875,
+      "invalid_pct": 0.0,
+      "vib": 0.04,
+      "jitter": 0.3,
+      "white": 0.3,
+      "floor": 0.1,
+      "dD": 0.3,
+      "phase": 0.03
+    },
+    {
+      "config": "A",
+      "hardware": "時刻ずれ 3 ns・位置雑音 0.03 pm/√Hz",
+      "case": "推奨値の 2 倍",
+      "within_pct": 92.97275,
+      "mean_bias_um": -0.0072478525802210925,
+      "sd_um": 0.05464444319120799,
+      "invalid_pct": 0.0,
+      "vib": 0.08,
+      "jitter": 0.6,
+      "white": 0.6,
+      "floor": 0.2,
+      "dD": 0.6,
+      "phase": 0.06
+    }
+  ],
+  "movement_test": [
+    {
+      "hardware": "基準",
+      "cut": 0.0018604376869568234,
+      "baseline_fp_pct": 4.091,
+      "baseline_power_pct": 91.2795,
+      "null_sd": 0.0010551333336997711,
+      "z_shift_per_du": {
+        "A_left": -1836.1069221505163,
+        "A_right": -1541.6981973469215,
+        "B_left": 1066.1089385762405,
+        "B_right": 681.96168114248
+      },
+      "common_A": -3377.8051194974378,
+      "common_B": 1748.0706197187205,
+      "du_for_fp_5pct": {
+        "A_common": 2.8233903533784455e-05,
+        "B_common": 5.455650522583553e-05
+      },
+      "spec_A": {
+        "vib": 0.04,
+        "jitter": 0.04,
+        "white": 0.1,
+        "floor": 0.1,
+        "dD": 0.07,
+        "phase": 0.03
+      },
+      "spec_B": {
+        "vib": 0.04,
+        "jitter": 0.008,
+        "white": 0.02,
+        "floor": 0.1,
+        "dD": 0.01,
+        "phase": 0.05
+      },
+      "shared_spec": {
+        "vib": 0.04,
+        "jitter": 0.008,
+        "white": 0.02,
+        "floor": 0.1
+      },
+      "log11_check": [
+        {
+          "hardware": "基準",
+          "dc_A": 0.0,
+          "dc_B": 0.0,
+          "predicted_fp_pct": 3.921825411508721,
+          "predicted_power_pct": 91.20821575570545
+        },
+        {
+          "hardware": "基準",
+          "dc_A": 0.0,
+          "dc_B": 0.00018,
+          "predicted_fp_pct": 7.4203966055696675,
+          "predicted_power_pct": 95.21723414561652
+        },
+        {
+          "hardware": "基準",
+          "dc_A": 0.0,
+          "dc_B": -0.00018,
+          "predicted_fp_pct": 1.9017208855605539,
+          "predicted_power_pct": 85.10844735646812
+        },
+        {
+          "hardware": "基準",
+          "dc_A": 0.00018,
+          "dc_B": 0.00018,
+          "predicted_fp_pct": 2.0029190883735764,
+          "predicted_power_pct": 85.37180789078577
+        },
+        {
+          "hardware": "基準",
+          "dc_A": -0.00018,
+          "dc_B": -0.00018,
+          "predicted_fp_pct": 7.12617696483495,
+          "predicted_power_pct": 95.10268626339386
+        },
+        {
+          "hardware": "基準",
+          "dc_A": -0.00018,
+          "dc_B": 0.00018,
+          "predicted_fp_pct": 20.124032021886656,
+          "predicted_power_pct": 98.86985257656241
+        },
+        {
+          "hardware": "基準",
+          "dc_A": 0.00018,
+          "dc_B": -0.00018,
+          "predicted_fp_pct": 0.36537185242010484,
+          "predicted_power_pct": 66.54230048815302
+        }
+      ],
+      "channels": [
+        {
+          "hardware": "基準",
+          "channel": "floor",
+          "where": "A と B 同じ",
+          "z_shift_per_unit_rate_error": -0.07215433075020264,
+          "rate_error_for_fp_5pct": 1.3217311131327498,
+          "random_rate_sd_for_fp_5pct": 4.787373400255554,
+          "fp_pct_at_10pct": 3.8602845329659665,
+          "fp_pct_at_minus_10pct": 3.9826985327920825
+        },
+        {
+          "hardware": "基準",
+          "channel": "floor",
+          "where": "A だけ",
+          "z_shift_per_unit_rate_error": 2.6117083801179786,
+          "rate_error_for_fp_5pct": 0.036515801161347824,
+          "random_rate_sd_for_fp_5pct": 0.13226198084609944,
+          "fp_pct_at_10pct": 6.702053041041399,
+          "fp_pct_at_minus_10pct": 2.1655850065053617
+        },
+        {
+          "hardware": "基準",
+          "channel": "floor",
+          "where": "B だけ",
+          "z_shift_per_unit_rate_error": -2.6838627110654714,
+          "rate_error_for_fp_5pct": 0.03553409177996045,
+          "random_rate_sd_for_fp_5pct": 0.12870618244464102,
+          "fp_pct_at_10pct": 2.110535251099057,
+          "fp_pct_at_minus_10pct": 6.750605502631185
+        },
+        {
+          "hardware": "基準",
+          "channel": "vib",
+          "where": "A と B 同じ",
+          "z_shift_per_unit_rate_error": -0.08475278666804494,
+          "rate_error_for_fp_5pct": 1.125256497740287,
+          "random_rate_sd_for_fp_5pct": 4.07573293253143,
+          "fp_pct_at_10pct": 3.85044476145509,
+          "fp_pct_at_minus_10pct": 3.9942429408246163
+        },
+        {
+          "hardware": "基準",
+          "channel": "vib",
+          "where": "A だけ",
+          "z_shift_per_unit_rate_error": 3.0764706091008978,
+          "rate_error_for_fp_5pct": 0.030999361286823904,
+          "random_rate_sd_for_fp_5pct": 0.11228117139325239,
+          "fp_pct_at_10pct": 7.322498055165536,
+          "fp_pct_at_minus_10pct": 1.9344797666007891
+        },
+        {
+          "hardware": "基準",
+          "channel": "vib",
+          "where": "B だけ",
+          "z_shift_per_unit_rate_error": -3.161223395777163,
+          "rate_error_for_fp_5pct": 0.030168264611482247,
+          "random_rate_sd_for_fp_5pct": 0.10927089942716312,
+          "fp_pct_at_10pct": 1.8922689729687785,
+          "fp_pct_at_minus_10pct": 7.433019952231022
+        },
+        {
+          "hardware": "基準",
+          "channel": "cp_jitter",
+          "where": "A と B 同じ",
+          "z_shift_per_unit_rate_error": 15.14066343924928,
+          "rate_error_for_fp_5pct": 0.006298840488890928,
+          "random_rate_sd_for_fp_5pct": 0.022814701953634397,
+          "fp_pct_at_10pct": 40.5481323450363,
+          "fp_pct_at_minus_10pct": 0.05424080243480626
+        },
+        {
+          "hardware": "基準",
+          "channel": "cp_jitter",
+          "where": "A だけ",
+          "z_shift_per_unit_rate_error": -2.9346241079377213,
+          "rate_error_for_fp_5pct": 0.03249773067762103,
+          "random_rate_sd_for_fp_5pct": 0.11770833709585683,
+          "fp_pct_at_10pct": 2.0177569344525152,
+          "fp_pct_at_minus_10pct": 7.1718924328591065
+        },
+        {
+          "hardware": "基準",
+          "channel": "cp_jitter",
+          "where": "B だけ",
+          "z_shift_per_unit_rate_error": 18.07528754818167,
+          "rate_error_for_fp_5pct": 0.005276188478086357,
+          "random_rate_sd_for_fp_5pct": 0.019110607387350296,
+          "fp_pct_at_10pct": 52.967932613245104,
+          "fp_pct_at_minus_10pct": 0.01992096154998995
+        },
+        {
+          "hardware": "基準",
+          "channel": "cp_position",
+          "where": "A と B 同じ",
+          "z_shift_per_unit_rate_error": 6.195520888723689,
+          "rate_error_for_fp_5pct": 0.015393156703481053,
+          "random_rate_sd_for_fp_5pct": 0.05575475088389572,
+          "fp_pct_at_10pct": 12.74492916697726,
+          "fp_pct_at_minus_10pct": 0.8711622181188658
+        },
+        {
+          "hardware": "基準",
+          "channel": "cp_position",
+          "where": "A だけ",
+          "z_shift_per_unit_rate_error": -0.8198284412493763,
+          "rate_error_for_fp_5pct": 0.11632753769127242,
+          "random_rate_sd_for_fp_5pct": 0.42134391339283667,
+          "fp_pct_at_10pct": 3.2770431927843067,
+          "fp_pct_at_minus_10pct": 4.671406236972167
+        },
+        {
+          "hardware": "基準",
+          "channel": "cp_position",
+          "where": "B だけ",
+          "z_shift_per_unit_rate_error": 7.015349330038828,
+          "rate_error_for_fp_5pct": 0.013594280115383234,
+          "random_rate_sd_for_fp_5pct": 0.04923913371892624,
+          "fp_pct_at_10pct": 14.589543583162046,
+          "fp_pct_at_minus_10pct": 0.6999222205748024
+        }
+      ],
+      "mc": [
+        {
+          "hardware": "基準",
+          "case": "ずれなし",
+          "scale": 0.0,
+          "false_positive_pct": 4.091,
+          "move_power_pct": 91.2795
+        },
+        {
+          "hardware": "基準",
+          "case": "A と B を別々に校正（誤差は独立）",
+          "scale": 1.0,
+          "false_positive_pct": 8.6145,
+          "move_power_pct": 84.38799999999999
+        },
+        {
+          "hardware": "基準",
+          "case": "A と B を交互に測り校正を共有（相対誤差が共通）",
+          "scale": 1.0,
+          "false_positive_pct": 6.2105,
+          "move_power_pct": 87.7945
+        },
+        {
+          "hardware": "基準",
+          "case": "A と B を別々に校正（誤差は独立）",
+          "scale": 0.5,
+          "false_positive_pct": 5.3195,
+          "move_power_pct": 89.336
+        },
+        {
+          "hardware": "基準",
+          "case": "A と B を交互に測り校正を共有（相対誤差が共通）",
+          "scale": 0.5,
+          "false_positive_pct": 4.572,
+          "move_power_pct": 90.34450000000001
+        },
+        {
+          "hardware": "基準",
+          "case": "A と B を別々に校正（誤差は独立）",
+          "scale": 0.25,
+          "false_positive_pct": 4.378,
+          "move_power_pct": 90.7455
+        },
+        {
+          "hardware": "基準",
+          "case": "A と B を交互に測り校正を共有（相対誤差が共通）",
+          "scale": 0.25,
+          "false_positive_pct": 4.249499999999999,
+          "move_power_pct": 91.06
+        }
+      ]
+    },
+    {
+      "hardware": "時刻ずれ 3 ns・位置雑音 0.03 pm/√Hz",
+      "cut": 0.0015884625928800369,
+      "baseline_fp_pct": 4.091,
+      "baseline_power_pct": 97.019,
+      "null_sd": 0.0009051104395240352,
+      "z_shift_per_du": {
+        "A_left": -2140.443346136496,
+        "A_right": -1797.2361023490196,
+        "B_left": 1242.8174831776448,
+        "B_right": 794.9974618100263
+      },
+      "common_A": -3937.6794484855154,
+      "common_B": 2037.814944987671,
+      "du_for_fp_5pct": {
+        "A_common": 2.4219499110445363e-05,
+        "B_common": 4.679945258738444e-05
+      },
+      "spec_A": {
+        "vib": 0.04,
+        "jitter": 0.3,
+        "white": 0.3,
+        "floor": 0.1,
+        "dD": 0.3,
+        "phase": 0.03
+      },
+      "spec_B": {
+        "vib": 0.07,
+        "jitter": 0.1,
+        "white": 0.3,
+        "floor": 0.1,
+        "dD": 0.2,
+        "phase": 0.07
+      },
+      "shared_spec": {
+        "vib": 0.04,
+        "jitter": 0.1,
+        "white": 0.3,
+        "floor": 0.1
+      },
+      "log11_check": [
+        {
+          "hardware": "時刻ずれ 3 ns・位置雑音 0.03 pm/√Hz",
+          "dc_A": 0.0,
+          "dc_B": 0.0,
+          "predicted_fp_pct": 3.98746896736992,
+          "predicted_power_pct": 96.9696701888468
+        },
+        {
+          "hardware": "時刻ずれ 3 ns・位置雑音 0.03 pm/√Hz",
+          "dc_A": 0.0,
+          "dc_B": 0.00018,
+          "predicted_fp_pct": 8.297499816645166,
+          "predicted_power_pct": 98.74945481882538
+        },
+        {
+          "hardware": "時刻ずれ 3 ns・位置雑音 0.03 pm/√Hz",
+          "dc_A": 0.0,
+          "dc_B": -0.00018,
+          "predicted_fp_pct": 1.7047389785189246,
+          "predicted_power_pct": 93.4667761684323
+        },
+        {
+          "hardware": "時刻ずれ 3 ns・位置雑音 0.03 pm/√Hz",
+          "dc_A": 0.00018,
+          "dc_B": 0.00018,
+          "predicted_fp_pct": 1.8126646737017729,
+          "predicted_power_pct": 93.6347278671975
+        },
+        {
+          "hardware": "時刻ずれ 3 ns・位置雑音 0.03 pm/√Hz",
+          "dc_A": -0.00018,
+          "dc_B": -0.00018,
+          "predicted_fp_pct": 7.924879008011643,
+          "predicted_power_pct": 98.7057371541843
+        },
+        {
+          "hardware": "時刻ずれ 3 ns・位置雑音 0.03 pm/√Hz",
+          "dc_A": -0.00018,
+          "dc_B": 0.00018,
+          "predicted_fp_pct": 24.93351461346881,
+          "predicted_power_pct": 99.84501128018407
+        },
+        {
+          "hardware": "時刻ずれ 3 ns・位置雑音 0.03 pm/√Hz",
+          "dc_A": 0.00018,
+          "dc_B": -0.00018,
+          "predicted_fp_pct": 0.23438678192832033,
+          "predicted_power_pct": 78.67097288017503
+        }
+      ],
+      "channels": [
+        {
+          "hardware": "時刻ずれ 3 ns・位置雑音 0.03 pm/√Hz",
+          "channel": "floor",
+          "where": "A と B 同じ",
+          "z_shift_per_unit_rate_error": -0.08411397794215311,
+          "rate_error_for_fp_5pct": 1.1338023267119868,
+          "random_rate_sd_for_fp_5pct": 4.106686334396413,
+          "fp_pct_at_10pct": 3.9148275687426355,
+          "fp_pct_at_minus_10pct": 4.059468958146887
+        },
+        {
+          "hardware": "時刻ずれ 3 ns・位置雑音 0.03 pm/√Hz",
+          "channel": "floor",
+          "where": "A だけ",
+          "z_shift_per_unit_rate_error": 3.044601464562308,
+          "rate_error_for_fp_5pct": 0.031323844847957506,
+          "random_rate_sd_for_fp_5pct": 0.11345646639384392,
+          "fp_pct_at_10pct": 7.390276379023858,
+          "fp_pct_at_minus_10pct": 1.98796526211463
+        },
+        {
+          "hardware": "時刻ずれ 3 ns・位置雑音 0.03 pm/√Hz",
+          "channel": "floor",
+          "where": "B だけ",
+          "z_shift_per_unit_rate_error": -3.1287154427344523,
+          "rate_error_for_fp_5pct": 0.030481718662296473,
+          "random_rate_sd_for_fp_5pct": 0.11040624501308462,
+          "fp_pct_at_10pct": 1.9283974151783467,
+          "fp_pct_at_minus_10pct": 7.451315738422082
+        },
+        {
+          "hardware": "時刻ずれ 3 ns・位置雑音 0.03 pm/√Hz",
+          "channel": "vib",
+          "where": "A と B 同じ",
+          "z_shift_per_unit_rate_error": -0.0965435374031213,
+          "rate_error_for_fp_5pct": 0.9878302211115233,
+          "random_rate_sd_for_fp_5pct": 3.5779683761162198,
+          "fp_pct_at_10pct": 3.90513572946112,
+          "fp_pct_at_minus_10pct": 4.071167693539332
+        },
+        {
+          "hardware": "時刻ずれ 3 ns・位置雑音 0.03 pm/√Hz",
+          "channel": "vib",
+          "where": "A だけ",
+          "z_shift_per_unit_rate_error": 3.5044642328677997,
+          "rate_error_for_fp_5pct": 0.027213467612357725,
+          "random_rate_sd_for_fp_5pct": 0.09856848316699376,
+          "fp_pct_at_10pct": 8.050271954492395,
+          "fp_pct_at_minus_10pct": 1.7751115093910579
+        },
+        {
+          "hardware": "時刻ずれ 3 ns・位置雑音 0.03 pm/√Hz",
+          "channel": "vib",
+          "where": "B だけ",
+          "z_shift_per_unit_rate_error": -3.601007770309253,
+          "rate_error_for_fp_5pct": 0.026483870622590663,
+          "random_rate_sd_for_fp_5pct": 0.0959258479237039,
+          "fp_pct_at_10pct": 1.7305522481389475,
+          "fp_pct_at_minus_10pct": 8.185876004690574
+        },
+        {
+          "hardware": "時刻ずれ 3 ns・位置雑音 0.03 pm/√Hz",
+          "channel": "cp_jitter",
+          "where": "A と B 同じ",
+          "z_shift_per_unit_rate_error": 1.5885218242199082,
+          "rate_error_for_fp_5pct": 0.060036080364616703,
+          "random_rate_sd_for_fp_5pct": 0.21745355869844293,
+          "fp_pct_at_10pct": 5.5554536790051525,
+          "fp_pct_at_minus_10pct": 2.8006573284881107
+        },
+        {
+          "hardware": "時刻ずれ 3 ns・位置雑音 0.03 pm/√Hz",
+          "channel": "cp_jitter",
+          "where": "A だけ",
+          "z_shift_per_unit_rate_error": -0.30789366446024286,
+          "rate_error_for_fp_5pct": 0.30974532739087435,
+          "random_rate_sd_for_fp_5pct": 1.1219124120410913,
+          "fp_pct_at_10pct": 3.7301282221854186,
+          "fp_pct_at_minus_10pct": 4.259618628079429
+        },
+        {
+          "hardware": "時刻ずれ 3 ns・位置雑音 0.03 pm/√Hz",
+          "channel": "cp_jitter",
+          "where": "B だけ",
+          "z_shift_per_unit_rate_error": 1.896415488680151,
+          "rate_error_for_fp_5pct": 0.05028888683364829,
+          "random_rate_sd_for_fp_5pct": 0.1821487568566371,
+          "fp_pct_at_10pct": 5.911453942001986,
+          "fp_pct_at_minus_10pct": 2.6096789938628304
+        },
+        {
+          "hardware": "時刻ずれ 3 ns・位置雑音 0.03 pm/√Hz",
+          "channel": "cp_position",
+          "where": "A と B 同じ",
+          "z_shift_per_unit_rate_error": 0.6500190623409172,
+          "rate_error_for_fp_5pct": 0.14671665713365756,
+          "random_rate_sd_for_fp_5pct": 0.5314147595960701,
+          "fp_pct_at_10pct": 4.578979595239454,
+          "fp_pct_at_minus_10pct": 3.459880338928533
+        },
+        {
+          "hardware": "時刻ずれ 3 ns・位置雑音 0.03 pm/√Hz",
+          "channel": "cp_position",
+          "where": "A だけ",
+          "z_shift_per_unit_rate_error": -0.08601443612105085,
+          "rate_error_for_fp_5pct": 1.108751370125808,
+          "random_rate_sd_for_fp_5pct": 4.015950569746539,
+          "fp_pct_at_10pct": 3.914113557407432,
+          "fp_pct_at_minus_10pct": 4.0619842234095875
+        },
+        {
+          "hardware": "時刻ずれ 3 ns・位置雑音 0.03 pm/√Hz",
+          "channel": "cp_position",
+          "where": "B だけ",
+          "z_shift_per_unit_rate_error": 0.7360334984523852,
+          "rate_error_for_fp_5pct": 0.1295710373241707,
+          "random_rate_sd_for_fp_5pct": 0.46931250340246256,
+          "fp_pct_at_10pct": 4.662474483719564,
+          "fp_pct_at_minus_10pct": 3.394720890670331
+        }
+      ],
+      "mc": [
+        {
+          "hardware": "時刻ずれ 3 ns・位置雑音 0.03 pm/√Hz",
+          "case": "ずれなし",
+          "scale": 0.0,
+          "false_positive_pct": 4.091,
+          "move_power_pct": 97.019
+        },
+        {
+          "hardware": "時刻ずれ 3 ns・位置雑音 0.03 pm/√Hz",
+          "case": "A と B を別々に校正（誤差は独立）",
+          "scale": 1.0,
+          "false_positive_pct": 11.561,
+          "move_power_pct": 87.1745
+        },
+        {
+          "hardware": "時刻ずれ 3 ns・位置雑音 0.03 pm/√Hz",
+          "case": "A と B を交互に測り校正を共有（相対誤差が共通）",
+          "scale": 1.0,
+          "false_positive_pct": 8.5535,
+          "move_power_pct": 91.178
+        },
+        {
+          "hardware": "時刻ずれ 3 ns・位置雑音 0.03 pm/√Hz",
+          "case": "A と B を別々に校正（誤差は独立）",
+          "scale": 0.5,
+          "false_positive_pct": 6.1825,
+          "move_power_pct": 94.506
+        },
+        {
+          "hardware": "時刻ずれ 3 ns・位置雑音 0.03 pm/√Hz",
+          "case": "A と B を交互に測り校正を共有（相対誤差が共通）",
+          "scale": 0.5,
+          "false_positive_pct": 5.075,
+          "move_power_pct": 95.6955
+        },
+        {
+          "hardware": "時刻ずれ 3 ns・位置雑音 0.03 pm/√Hz",
+          "case": "A と B を別々に校正（誤差は独立）",
+          "scale": 0.25,
+          "false_positive_pct": 4.511,
+          "move_power_pct": 96.4815
+        },
+        {
+          "hardware": "時刻ずれ 3 ns・位置雑音 0.03 pm/√Hz",
+          "case": "A と B を交互に測り校正を共有（相対誤差が共通）",
+          "scale": 0.25,
+          "false_positive_pct": 4.372,
+          "move_power_pct": 96.6995
+        }
+      ]
+    }
+  ],
+  "vibration": {
+    "coupling_A": 521538685935700.8,
+    "coupling_B": 734895421091214.9,
+    "asd_for_dc_ref_A": 5.144932955808695e-17,
+    "asd_for_dc_ref_B": 3.6512427428319767e-17
+  }
+}
