@@ -1,0 +1,144 @@
+{
+  "sigma_um": 10.0,
+  "R_um": 0.8802670561939338,
+  "L_um": 5.5,
+  "T_s": 5.0,
+  "exchange_fraction": 0.0128,
+  "dp_a_s_inv": 0.08724577741838034,
+  "alpha": 0.05,
+  "power": 0.9,
+  "fits": {
+    "short": {
+      "train_n": 25,
+      "widths_um": [
+        10.668343459467314,
+        14.217558643544958,
+        27.009337519099823
+      ],
+      "strengths_s_inv": [
+        0.5578894653581372,
+        1.059649351332692,
+        1.2827568300033922
+      ],
+      "train_max_rate_error_s_inv": 3.2016124716649497e-09,
+      "quadrature_change_s_inv": 7.313594174718219e-15,
+      "real_space_change_s_inv": 5.1209037010835345e-15,
+      "tests": {
+        "near": {
+          "n_grid": 120,
+          "delta_a_s_inv": -1.4819690058454071e-09,
+          "max_abs_du_s_inv": 3.220956674987452e-09,
+          "D_at_max_du_um": 29.05,
+          "max_abs_dYY": 1.4231896466876393e-08,
+          "max_abs_dXX": 9.159915936862717e-09,
+          "D_at_max_forward_um": 26.55,
+          "max_forward_nats": 1.9530378672646742e-16,
+          "max_reverse_nats": 1.9530378463055491e-16,
+          "necessary_shots": 1.2166714440482878e+16,
+          "single_YY_test": {
+            "D_um": 26.55,
+            "shots": 6000000,
+            "multiply_YY_by": 1,
+            "p_plus_gauss": 0.45309910631110323,
+            "p_plus_DP": 0.45309911342705145,
+            "min_positive": 2720601,
+            "alpha": 0.049983785165903974,
+            "power": 0.04998739573446056,
+            "miss_probability": 0.9500126042655395
+          },
+          "ideal_parity_necessary_shots": 2.3256815817634556e+16
+        },
+        "full": {
+          "n_grid": 2820,
+          "delta_a_s_inv": -1.4819690058454071e-09,
+          "max_abs_du_s_inv": 0.0014835073125899307,
+          "D_at_max_du_um": 78.35,
+          "max_abs_dYY": 0.006206873888856046,
+          "max_abs_dXX": 0.0003369008445043842,
+          "D_at_max_forward_um": 78.25,
+          "max_forward_nats": 2.3473311906339627e-05,
+          "max_reverse_nats": 2.3462004974530404e-05,
+          "necessary_shots": 101230.0868206049,
+          "single_YY_test": {
+            "D_um": 78.35,
+            "shots": 6000000,
+            "multiply_YY_by": 1,
+            "p_plus_gauss": 0.4885892167439721,
+            "p_plus_DP": 0.4916926536884001,
+            "min_positive": 2933550,
+            "alpha": 0.04998385264970658,
+            "power": 1.0,
+            "miss_probability": 3.391133763742778e-42
+          },
+          "ideal_parity_necessary_shots": 123304.54432292379
+        }
+      }
+    },
+    "wide": {
+      "train_n": 107,
+      "widths_um": [
+        11.511403040337285,
+        19.1511053607093,
+        42.15102814165564
+      ],
+      "strengths_s_inv": [
+        1.0800254808114378,
+        1.202457726409567,
+        0.8439892818652878
+      ],
+      "train_max_rate_error_s_inv": 0.0003819931603460964,
+      "quadrature_change_s_inv": 6.952771691715043e-15,
+      "real_space_change_s_inv": 5.134781488891349e-15,
+      "tests": {
+        "near": {
+          "n_grid": 120,
+          "delta_a_s_inv": 3.20563734947793e-05,
+          "max_abs_du_s_inv": 0.00036526322966497216,
+          "D_at_max_du_um": 26.45,
+          "max_abs_dYY": 0.0015342202578061126,
+          "max_abs_dXX": 0.0002283812882745151,
+          "D_at_max_forward_um": 26.75,
+          "max_forward_nats": 1.5417796663902428e-06,
+          "max_reverse_nats": 1.5410542152821742e-06,
+          "necessary_shots": 1541209.4568670057,
+          "single_YY_test": {
+            "D_um": 26.55,
+            "shots": 6000000,
+            "multiply_YY_by": 1,
+            "p_plus_gauss": 0.4523320032981484,
+            "p_plus_DP": 0.45309911342705145,
+            "min_positive": 2715998,
+            "alpha": 0.04999128954053042,
+            "power": 0.9834152588875554,
+            "miss_probability": 0.01658474111244459
+          },
+          "ideal_parity_necessary_shots": 2000855.7530535543
+        },
+        "full": {
+          "n_grid": 2820,
+          "delta_a_s_inv": 3.20563734947793e-05,
+          "max_abs_du_s_inv": 0.0003848862573589268,
+          "D_at_max_du_um": 61.05,
+          "max_abs_dYY": 0.0016026885520798728,
+          "max_abs_dXX": 0.0002758585463391028,
+          "D_at_max_forward_um": 60.95,
+          "max_forward_nats": 1.5633528522926878e-06,
+          "max_reverse_nats": 1.563209455691008e-06,
+          "necessary_shots": 1519941.8344752737,
+          "single_YY_test": {
+            "D_um": 61.05,
+            "shots": 6000000,
+            "multiply_YY_by": 1,
+            "p_plus_gauss": 0.4816365596012806,
+            "p_plus_DP": 0.48243790387732055,
+            "min_positive": 2891834,
+            "alpha": 0.049918730276004235,
+            "power": 0.9887747260346144,
+            "miss_probability": 0.011225273965385665
+          },
+          "ideal_parity_necessary_shots": 1847763.4995031923
+        }
+      }
+    }
+  }
+}

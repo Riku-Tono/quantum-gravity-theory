@@ -1,6 +1,6 @@
 # Predicting a sign change in Diósi–Penrose path correlations
 
-**English** · [日本語](docs/README.md) · [Study index](studies/README.md) · [Reproduction ZIP](https://github.com/Riku-Tono/quantum-gravity-theory/releases/download/v1.0.1/quantum-gravity-theory-v1.0.1.zip) · [Windows x64 offline ZIP](https://github.com/Riku-Tono/quantum-gravity-theory/releases/download/v1.0.1/quantum-gravity-theory-v1.0.1-win-x64-py314.zip) · [Checksums](https://github.com/Riku-Tono/quantum-gravity-theory/releases/download/v1.0.1/SHA256SUMS.txt)
+**English** · [日本語](docs/README.md) · [Study index](studies/README.md) · [Reproduction ZIP](https://github.com/Riku-Tono/quantum-gravity-theory/releases/download/v1.1.0/quantum-gravity-theory-v1.1.0.zip) · [Windows x64 offline ZIP](https://github.com/Riku-Tono/quantum-gravity-theory/releases/download/v1.1.0/quantum-gravity-theory-v1.1.0-win-x64-py314.zip) · [Checksums](https://github.com/Riku-Tono/quantum-gravity-theory/releases/download/v1.1.0/SHA256SUMS.txt) · [Cite](CITATION.cff)
 
 **Can one path separation predict where the correlation changes sign at another?** In this simulation, increasing the separation from 5.5 to 7.75 μm moves the predicted zero by **+0.202215 μm**. A shared environmental force can bias the inferred Diósi–Penrose (DP) regularization width σ even when the shift is easy to detect.
 
@@ -18,15 +18,15 @@ Extract either ZIP and open a terminal in the directory containing `reproduce.py
 python -X utf8 -B reproduce.py --setup
 ```
 
-This verifies the file hashes, installs [NumPy and SciPy](requirements.txt) into a local `.venv-repro` and runs **69 tests in eight suites** against the supplied snapshot. The small ZIP downloads wheels. The offline ZIP includes both wheels for standard Windows x64 CPython 3.14. It does not include Python itself.
+This verifies the file hashes, installs [NumPy and SciPy](requirements.txt) into a local `.venv-repro` and runs **79 tests in nine suites** against the supplied snapshot. The small ZIP downloads wheels. The offline ZIP includes both wheels for standard Windows x64 CPython 3.14. It does not include Python itself.
 
-For a **fresh numerical run**, use the following command instead. It starts without the saved result tables, regenerates the Monte Carlo samples, runs the tests and compares the outputs with the snapshot. Allow extra time and at least 1 GB of free disk space.
+For a **numerical replay**, use the following command. It rebuilds studies 1–8 without saved result tables. Study 9 regenerates the main simulations and rechecks selected fits using saved coefficients. Allow extra time and at least 1 GB of free disk space.
 
 ```sh
 python -X utf8 -B reproduce.py --setup --full
 ```
 
-The new directory `recomputed-*/study/` contains tables and logs. The published results stay intact. [Reproduction details](docs/REPRODUCING.md) cover the comparison tolerances, environment, integrity checks and optional plots and reports.
+The new directory `recomputed-*/study/` contains tables and logs for studies 1–8. Study 9 uses a separate temporary directory and prints its checks. The published results stay intact. [Reproduction details](docs/REPRODUCING.md) cover the comparison tolerances, environment, integrity checks and optional plots and reports.
 
 ## What moves and what is measured?
 
@@ -42,6 +42,14 @@ The figure shows the expected Z under ideal correction. At L = 5.5 μm, the [unc
 We [freeze the prediction from A](studies/path_prediction/results/locked.json) before simulating independent counts at B. Both use the same physical model. In [one six-million-shot example](studies/path_prediction/results/validation.json), A predicted 19.780294 μm and B gave 19.775446 μm without refitting σ. Over 100,000 repetitions, the [central 95% interval for the difference](studies/path_prediction/results/power.csv) was −0.124 to +0.121 μm.
 
 The **no-shift control** translates B's intrinsic curve so that its zero coincides with A's. Rejecting this control only tests that specific prediction. Other environmental models can also shift the zero.
+
+## Could another model pass the same test?
+
+Yes. In [100,000 simulations per model](docs/novelty/comparison.json), **87.966%** of DP runs and **87.713%** of runs with a specially chosen mixture of three Gaussian kernels passed all three checks on signs, shift and agreement with the prediction at B. The shift alone cannot identify the source.
+
+[Study 9](studies/kernel_test/README.md) tests a broader family with up to three nonnegative Gaussian components shared across distances. It combines YY at six distances with XX at 127 μm. With 32 million independent shots per run, σ = 10 μm and a known symmetric environment, the test rejected this family in [95,802 of 100,000 DP simulations](studies/kernel_test/results/width_bound.json).
+
+The 5% false-rejection bound assumes a [numerical separation estimate](studies/kernel_test/width_bound.md) that lacks interval certification. A [continuous mixture](docs/novelty/methods.md) can reproduce the DP kernel exactly under the same coupling assumptions. See the [comparison with prior work](docs/novelty/README.md) and the [illustrated report](docs/pdf/kernel_test_ja.pdf) in Japanese.
 
 ## A shift can survive a biased estimate
 
@@ -63,7 +71,7 @@ The first three columns of rates are [simultaneous Monte Carlo limits](studies/l
 
 The [noise-source study](studies/white_floor/results/sensitivity.csv) illustrates why the mechanism matters. Equal local attenuation at both distances cancels in the noiseless ratio, though it can reduce precision. Omitting correlated thermal scattering at 8 K shifts the estimated σ in A by **+0.109 μm** in that model.
 
-## Explore the eight studies
+## Explore the nine studies
 
 The linked methods and reports are in Japanese. The first two studies use a transverse geometry. The remaining studies use longitudinal paths to investigate the sign change.
 
@@ -77,5 +85,10 @@ The linked methods and reports are in Japanese. The first two studies use a tran
 | How does timing affect the test under drift? | [Drift study](studies/drift_study/README.md) | [Stress tests](studies/drift_study/results/challenge.csv) · [PDF](docs/pdf/drift_study_ja.pdf) |
 | How many extra calibration windows help? | [L² calibration](studies/l2_calibration/README.md) | [Grid](studies/l2_calibration/results/grid_check.csv) · [PDF](docs/pdf/l2_calibration_ja.pdf) |
 | Which noise sources bias σ? | [White noise](studies/white_floor/README.md) | [Sensitivity](studies/white_floor/results/sensitivity.csv) |
+| Which Gaussian mixtures can mimic DP? | [Model discrimination](studies/kernel_test/README.md) | [Six distances](studies/kernel_test/results/width_bound.json) · [PDF](docs/pdf/kernel_test_ja.pdf) |
 
 In the separate transverse calculation at 5 s and D = L = 10 μm, the [reference forecast](studies/environment_bound/results/summary.json) gives YY = 0.293957. A symmetric Gaussian environment with an independently established positive cross-rate cap of 0.030 s⁻¹ could give at most 0.225594. Raising the cap to 0.04432612 s⁻¹ (rounded) would already allow the same YY mean. The cap is a design assumption. See the [reference tables](studies/reference/README.md) for the numerical comparison.
+
+## Citation
+
+Riku Tono (2026). *Predicting a sign change in Diósi–Penrose path correlations* (version 1.1.0) [Software]. [GitHub release](https://github.com/Riku-Tono/quantum-gravity-theory/releases/tag/v1.1.0) · [CITATION.cff](CITATION.cff)

@@ -1,6 +1,6 @@
 # Diósi–Penrose モデルで経路相関の符号反転を予測する
 
-[English](../README.md) · **日本語** · [解析一覧](../studies/README.md) · [再現用 ZIP](https://github.com/Riku-Tono/quantum-gravity-theory/releases/download/v1.0.1/quantum-gravity-theory-v1.0.1.zip) · [Windows x64 オフライン版](https://github.com/Riku-Tono/quantum-gravity-theory/releases/download/v1.0.1/quantum-gravity-theory-v1.0.1-win-x64-py314.zip) · [SHA-256](https://github.com/Riku-Tono/quantum-gravity-theory/releases/download/v1.0.1/SHA256SUMS.txt)
+[English](../README.md) · **日本語** · [解析一覧](../studies/README.md) · [再現用 ZIP](https://github.com/Riku-Tono/quantum-gravity-theory/releases/download/v1.1.0/quantum-gravity-theory-v1.1.0.zip) · [Windows x64 オフライン版](https://github.com/Riku-Tono/quantum-gravity-theory/releases/download/v1.1.0/quantum-gravity-theory-v1.1.0-win-x64-py314.zip) · [SHA-256](https://github.com/Riku-Tono/quantum-gravity-theory/releases/download/v1.1.0/SHA256SUMS.txt) · [引用情報](../CITATION.cff)
 
 **ある経路間隔での測定から、間隔を変えたときに相関の符号が反転する位置を予測できるか。** 模擬実験では、経路間隔を 5.5 μm から 7.75 μm に広げると、反転点は **+0.202215 μm** 移動した。ただし、移動を検出できても、2 粒子に共通する力があると Diósi–Penrose（DP）モデルの正則化幅 σ を誤って推定することがある。
 
@@ -18,15 +18,15 @@
 python -X utf8 -B reproduce.py --setup
 ```
 
-ファイルのハッシュを照合し、専用の仮想環境 `.venv-repro` に [NumPy と SciPy](../requirements.txt) を導入する。続いて同梱の結果を使って **8 解析・69 件のテスト**を実行する。通常版は初回に依存パッケージをダウンロードする。オフライン版には Windows x64 用の標準 CPython 3.14 向けパッケージを同梱した。Python 本体は別途必要。
+ファイルのハッシュを照合し、専用の仮想環境 `.venv-repro` に [NumPy と SciPy](../requirements.txt) を導入する。続いて同梱の結果を使って **9 解析・79 件のテスト**を実行する。通常版は初回に依存パッケージをダウンロードする。オフライン版には Windows x64 用の標準 CPython 3.14 向けパッケージを同梱した。Python 本体は別途必要。
 
-**数値を最初から計算する**場合は以下のコマンドを使う。保存済みの結果表をコピーせず、乱数による模擬実験からやり直し、テストと同梱結果との比較を行う。時間がかかるため、空き容量は 1 GB 以上を見込んでおく。
+**数値を再計算する**場合は以下のコマンドを使う。解析 1〜8 は保存済みの結果表をコピーせず、乱数による模擬実験からやり直す。解析 9 は主要な模擬実験を再実行し、一部の適合結果は保存した係数を使って検算する。空き容量は 1 GB 以上を見込んでおく。
 
 ```sh
 python -X utf8 -B reproduce.py --setup --full
 ```
 
-新しい結果と実行ログは `recomputed-*/study/` に出力され、元のデータは保たれる。[再現手順の詳細](REPRODUCING.md)に照合の許容差、実行環境、図や PDF の再作成方法をまとめた。
+解析 1〜8 の結果と実行ログは `recomputed-*/study/` に出力される。解析 9 は別の一時フォルダで実行し、照合結果を画面に表示する。元のデータは保たれる。[再現手順の詳細](REPRODUCING.md)に照合の許容差、実行環境、図や PDF の再作成方法をまとめた。
 
 ## どの相関の符号が反転するのか
 
@@ -42,6 +42,14 @@ python -X utf8 -B reproduce.py --setup --full
 [A からの予測を固定](../studies/path_prediction/results/locked.json)してから B の計数を独立に生成した。両者に使った物理モデルは同じ。[本測定 600 万回の例](../studies/path_prediction/results/validation.json)では、A から予測した B の反転点は 19.780294 μm、σ を再調整せず B のデータから読み取った値は 19.775446 μm だった。[10 万反復の集計](../studies/path_prediction/results/power.csv)では、読み取り値と予測値の差の中央 95% は −0.124〜+0.121 μm となった。
 
 **移動なしの対照**には、B の固有曲線を水平にずらし、零点を A に合わせたモデルを使う。これを棄却しても、零点を動かす別の環境雑音は排除できない。
+
+## 別のモデルでも同じ判定を通るか
+
+[各モデルを 10 万回ずつ模擬](novelty/comparison.json)すると、符号・零点移動・B での予測との整合という 3 条件を通った割合は、DP が **87.966%**、DP に似せた 3 成分のガウス雑音が **87.713%** だった。零点が予測どおりに移動しても、相関の起源は一つに絞れない。
+
+[解析 9](../studies/kernel_test/README.md) では、全距離で共通の非負のガウス成分を最大 3 個まで許し、6 距離の YY と最遠点 127 μm の XX を組み合わせた。σ = 10 μm で対称な環境が既知と仮定し、DP に従う独立な 3,200 万ショットを 1 組として、[10 万組のうち 95,802 組](../studies/kernel_test/results/width_bound.json) でこの 3 成分モデル群を棄却した。
+
+誤棄却率の上限 5% は、[数値的に求めた分離幅](../studies/kernel_test/width_bound.md)が成り立つことを条件とする。区間演算による厳密な証明は行っていない。さらに、同じ結合条件で[連続混合](novelty/methods.md)を許すと DP の空間核を厳密に再現できる。[先行研究との比較](novelty/README.md)と[図解 PDF](pdf/kernel_test_ja.pdf)に詳しい条件をまとめた。
 
 ## 移動が見えても σ の推定は偏り得る
 
@@ -63,7 +71,7 @@ python -X utf8 -B reproduce.py --setup --full
 
 [雑音源別の計算](../studies/white_floor/results/sensitivity.csv)では、各粒子に独立に働く雑音が両測定点の相関を同率で弱めると、統計精度は落ちても、期待値の比を取る際に減衰分が相殺される。一方、周囲 8 K での熱光子散乱による相関を校正から外すと、A での σ の推定値が **+0.109 μm** 偏った。
 
-## 8 つの解析と資料
+## 9 つの解析と資料
 
 初めの 2 件では経路を粒子間の軸に直交させる。符号反転を扱う 3 件目以降は直列配置を用いる。
 
@@ -77,5 +85,10 @@ python -X utf8 -B reproduce.py --setup --full
 | 装置が時間変化したときの校正タイミング | [ドリフト](../studies/drift_study/README.md) | [外乱への感度](../studies/drift_study/results/challenge.csv)・[PDF](pdf/drift_study_ja.pdf) |
 | 追加の校正窓数と残差の関係 | [L² 型相関の校正](../studies/l2_calibration/README.md) | [格子点の検算](../studies/l2_calibration/results/grid_check.csv)・[PDF](pdf/l2_calibration_ja.pdf) |
 | どの白色雑音が σ を偏らせるか | [白色雑音の起源](../studies/white_floor/README.md) | [感度](../studies/white_floor/results/sensitivity.csv) |
+| どのガウス混合が DP と同じ相関を作れるか | [モデルの識別](../studies/kernel_test/README.md) | [6 距離の結果](../studies/kernel_test/results/width_bound.json)・[PDF](pdf/kernel_test_ja.pdf) |
 
 別の横配置による[基準計算](../studies/environment_bound/results/summary.json)では、5 秒、D = L = 10 μm で DP と環境を合わせた予測は YY = 0.293957 だった。対称ガウス位相雑音で、環境相関率の上限を独立に 0.030 s⁻¹ と保証できれば、環境だけで作れる YY は最大 0.225594 となる。上限を約 0.04432612 s⁻¹ まで緩めると同じ平均値を環境だけで再現できる。上限値は設計上の仮定である。[元の計算との照合](../studies/reference/README.md)には数値表だけを使用した。
+
+## 引用情報
+
+Riku Tono (2026). *Predicting a sign change in Diósi–Penrose path correlations* (version 1.1.0) [Software]. [GitHub リリース](https://github.com/Riku-Tono/quantum-gravity-theory/releases/tag/v1.1.0) · [CITATION.cff](../CITATION.cff)

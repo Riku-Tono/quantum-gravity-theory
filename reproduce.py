@@ -23,6 +23,9 @@ TESTS = (
     "l2_calibration/test_l2.py", "white_floor/test_floor.py",
 )
 MODULES = [test.split("/")[0] for test in TESTS]
+# The ninth study has its own replay and uses saved fit coefficients.
+KERNEL_TEST = "kernel_test/test_discrimination.py"
+KERNEL_REPLAY = "kernel_test/replay.py --full"
 FLAGS = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 ENV = dict(os.environ, OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1",
            MKL_NUM_THREADS="1", PYTHONUTF8="1", PYTHONOPTIMIZE="", PYTHONPATH="")
@@ -69,7 +72,7 @@ def execute(python, folder, command):
                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     if folder != STUDIES:
         log.write_bytes(result.stdout)
-    if result.returncode or command in TESTS:
+    if result.returncode or command in TESTS or command in (KERNEL_TEST, KERNEL_REPLAY):
         print(result.stdout.decode("utf-8", "replace").rstrip(), flush=True)
     result.check_returncode()
     print(f"OK {command} ({time.monotonic()-start:.1f} s)", flush=True)
@@ -163,7 +166,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--setup", action="store_true", help="create .venv-repro and install pinned wheels")
     parser.add_argument("--integrity-only", action="store_true", help="check SHA-256 without third-party packages")
-    parser.add_argument("--full", action="store_true", help="rebuild numerical tables and run tests on them")
+    parser.add_argument("--full", action="store_true", help="rebuild studies 1-8 and run the study 9 replay")
     parser.add_argument("--out", type=Path, help="new directory for --full (default: recomputed-* under root)")
     parser.add_argument("--jobs", type=int, choices=(1, 2, 3), default=2, help="parallel branches and worker setting")
     args = parser.parse_args()
@@ -187,7 +190,10 @@ def main():
         execute(python, folder, test)
     if args.full:
         check_results(folder)
-    print(f"PASS ({len(TESTS)} suites, {time.monotonic()-start:.1f} s)")
+    # The replay stages a separate copy including the model comparison in docs/.
+    # Its full mode already runs the kernel tests before and after regeneration.
+    execute(python, STUDIES, KERNEL_REPLAY if args.full else KERNEL_TEST)
+    print(f"PASS ({len(TESTS)+1} suites, {time.monotonic()-start:.1f} s)")
 
 
 if __name__ == "__main__":

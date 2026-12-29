@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use these simulations or numerical results, please cite this version of the software."
+type: software
+title: "Predicting a sign change in Diósi–Penrose path correlations"
+authors:
+  - family-names: Tono
+    given-names: Riku
+version: "1.1.0"
+date-released: "2026-12-30"
+repository-code: "https://github.com/Riku-Tono/quantum-gravity-theory"
+url: "https://github.com/Riku-Tono/quantum-gravity-theory/releases/tag/v1.1.0"
+abstract: >-
+  Nine numerical studies investigate whether the zero of a corrected two-path
+  correlation at one path separation can predict its position at another.
+  The simulations model finite spheres, path exchange, calibration, drift and
+  correlated environmental noise. They compare the Diósi–Penrose prediction
+  with Gaussian mixtures and evaluate multi-distance tests under explicit
+  assumptions. The archive contains Python code, reference tables, seeded
+  simulations, tests and English and Japanese documentation. All results are
+  simulated. The study provides no experimental evidence of gravitational origin.
+keywords:
+  - Diósi–Penrose model
+  - quantum decoherence
+  - correlated noise
+  - Gaussian mixtures
+  - Monte Carlo simulation
+  - model discrimination
