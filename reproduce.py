@@ -15,6 +15,7 @@ import time
 import venv
 
 ROOT = Path(__file__).resolve().parent
+STUDIES = ROOT / "studies"
 TESTS = (
     "environment_bound/test_study.py", "path_exchange/test_model.py",
     "sigma_zero/test_sigma.py", "path_prediction/test_prediction.py",
@@ -66,7 +67,7 @@ def execute(python, folder, command):
     args = [str(python), "-X", "utf8", "-B", "-u", *command.split()]
     result = subprocess.run(args, cwd=folder, env=ENV, creationflags=FLAGS,
                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-    if folder != ROOT:
+    if folder != STUDIES:
         log.write_bytes(result.stdout)
     if result.returncode or command in TESTS:
         print(result.stdout.decode("utf-8", "replace").rstrip(), flush=True)
@@ -80,10 +81,10 @@ def rebuild(python, destination, jobs):
     print(f"Clean run: {destination}", flush=True)
     for module in MODULES:
         (destination / module).mkdir()
-        for p in (ROOT / module).glob("*.py"):
+        for p in (STUDIES / module).glob("*.py"):
             shutil.copyfile(p, destination / module / p.name)
     (destination / "reference").mkdir()
-    shutil.copyfile(ROOT / REFERENCE, destination / REFERENCE)
+    shutil.copyfile(STUDIES / REFERENCE, destination / REFERENCE)
 
     def sequence(commands):
         for cmd in commands:
@@ -130,12 +131,12 @@ def check_results(folder):
         return {p.relative_to(base) for mod in MODULES for p in (base / mod / "results").iterdir()
                 if p.suffix in (".csv", ".json", ".sha256")}
 
-    paths = files(ROOT)
+    paths = files(STUDIES)
     if paths != files(folder):
         raise ValueError(f"Output set changed: {paths ^ files(folder)}")
     exact = 0
     for key in sorted(paths):
-        ref, out = ROOT / key, folder / key
+        ref, out = STUDIES / key, folder / key
         if digest(ref) == digest(out):
             exact += 1
             continue
@@ -177,7 +178,7 @@ def main():
     python = setup() if args.setup else Path(sys.executable)
     probe = "import sys,numpy,scipy; print(sys.version.split()[0], numpy.__version__, scipy.__version__)"
     subprocess.run([str(python), "-B", "-c", probe], env=ENV, creationflags=FLAGS, check=True)
-    folder = ROOT
+    folder = STUDIES
     if args.full:
         folder = (args.out.resolve() if args.out else
                   Path(tempfile.mkdtemp(prefix="recomputed-", dir=ROOT)) / "study")

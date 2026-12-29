@@ -76,11 +76,11 @@ Z は補正統計量。各地点で校正 m 区間の不偏標本分散を自由
 Python 3.14、NumPy 2.5.5、SciPy 1.18.1 で実行。PDF の再作成は任意で、Python 3.13、ReportLab 5.2.0、Windows のメイリオを使う。付属の PDF は今回の設定用で、解説文は固定。ZIP を展開したルートで以下を実行する。同名の数値ファイルを更新するので、元の記録を残す場合は別の展開先を使う。
 
 ~~~powershell
-py -3.14 -B path_prediction/freeze.py
-py -3.14 -B path_prediction/validate.py
-py -3.14 -B path_prediction/drift.py
-py -3.14 -B path_prediction/test_prediction.py
-py -3.13 -B path_prediction/report.py
+py -3.14 -B studies/path_prediction/freeze.py
+py -3.14 -B studies/path_prediction/validate.py
+py -3.14 -B studies/path_prediction/drift.py
+py -3.14 -B studies/path_prediction/test_prediction.py
+py -3.13 -B studies/path_prediction/report.py
 ~~~
 
 - results/locked.json と locked.sha256 は予測、validation.json は実例と測定カウント、curves.csv は作図用の曲線。

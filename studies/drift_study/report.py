@@ -12,7 +12,7 @@ from reportlab.pdfgen import canvas
 
 HERE = Path(__file__).resolve().parent
 DATA = HERE / "results"
-OUT = HERE.parent / "output" / "pdf" / "drift_study_ja.pdf"
+OUT = HERE.parent.parent / "docs" / "pdf" / "drift_study_ja.pdf"
 OUT.parent.mkdir(parents=True,exist_ok=True)
 s = json.loads((DATA/"summary.json").read_text(encoding="utf-8"))
 def records(name):

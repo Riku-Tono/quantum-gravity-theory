@@ -1,6 +1,6 @@
 # Reproducing the simulations
 
-[English overview](README.md) · [日本語の概要と実行手順](ja/README.md) · [Release files](https://github.com/Riku-Tono/quantum-gravity-theory/releases/tag/v1.0.0)
+[English overview](../README.md) · [日本語の概要と実行手順](README.md) · [Release files](https://github.com/Riku-Tono/quantum-gravity-theory/releases/tag/v1.0.1)
 
 Use a fresh extraction or a clean Git checkout. The Windows reference environment is 64-bit CPython 3.14.11, NumPy 2.5.5 and SciPy 1.18.1. The runner uses only the standard library until the numerical checks begin.
 
@@ -22,19 +22,21 @@ The default `--jobs 2` runs two branches concurrently after the holdout study. C
 
 ## What is rebuilt?
 
-The full run copies the Python sources and the [three numerical reference tables](reference/README.md) into a new tree. It never copies published results into that tree. The reference data supply a cross-check of the expected YY and XX values. They do not determine the environmental bound or any simulation parameter.
+The full run copies the Python sources and the [three numerical reference tables](../studies/reference/README.md) into a new tree. It never copies published results into that tree. The reference data supply a cross-check of the expected YY and XX values. They do not determine the environmental bound or any simulation parameter.
+
+The runner launches the programs below from the staged study tree. Paths in the program column are relative to each module, and the reference archive path is relative to the tree root.
 
 | Order | Study | Numerical programs in order | Tests |
 |---|---|---|---:|
-| 1 | [Environmental bound](environment_bound/) | `study.py --verify reference/yy_tables.zip` | 5 |
-| 2 | [Exchange](path_exchange/) | `scan.py`, `shield.py` | 11 |
-| 3 | [Inversion](sigma_zero/) | `run.py` | 7 |
-| 4 | [Holdout](path_prediction/) | `freeze.py`, `validate.py`, `drift.py` | 6 |
-| 5a | [L² residual](l2_calibration/) | `draws.py`, `analyze.py`, `refine.py` | 11 |
-| 5b | [Drift](drift_study/) | `run.py all`, `challenge.py` | 11 |
-| 5c | [Exchange checks](path_exchange/verify.py) → [Calibration](calibration_spec/) → [White noise](white_floor/) | Exchange `verify.py`, then `run.py` and `verify.py` in each subsequent study | 8 + 10 |
+| 1 | [Environmental bound](../studies/environment_bound/) | `study.py --verify reference/yy_tables.zip` | 5 |
+| 2 | [Exchange](../studies/path_exchange/) | `scan.py`, `shield.py` | 11 |
+| 3 | [Inversion](../studies/sigma_zero/) | `run.py` | 7 |
+| 4 | [Holdout](../studies/path_prediction/) | `freeze.py`, `validate.py`, `drift.py` | 6 |
+| 5a | [L² residual](../studies/l2_calibration/) | `draws.py`, `analyze.py`, `refine.py` | 11 |
+| 5b | [Drift](../studies/drift_study/) | `run.py all`, `challenge.py` | 11 |
+| 5c | [Exchange checks](../studies/path_exchange/verify.py) → [Calibration](../studies/calibration_spec/) → [White noise](../studies/white_floor/) | Exchange `verify.py`, then `run.py` and `verify.py` in each subsequent study | 8 + 10 |
 
-All 69 tests run after the simulations. The quick mode runs the same tests without the preceding rebuild. The [holdout lock](path_prediction/results/locked.json) includes the source hashes of four files. Its checksum detects accidental changes. It does not document independent preregistration. The Git attributes preserve the bytes of the snapshot on checkout.
+All 69 tests run after the simulations. The quick mode runs the same tests without the preceding rebuild. The [holdout lock](../studies/path_prediction/results/locked.json) includes the source hashes of four files. Its checksum detects accidental changes. It does not document independent preregistration. The Git attributes preserve the bytes of the snapshot on checkout.
 
 ### Comparison rules
 
@@ -45,15 +47,15 @@ All 69 tests run after the simulations. The quick mode runs the same tests witho
 
 ### Check a download
 
-Use the published [SHA256SUMS.txt](https://github.com/Riku-Tono/quantum-gravity-theory/releases/download/v1.0.0/SHA256SUMS.txt) to compare the ZIP hash before extracting. PowerShell users can run `Get-FileHash -Algorithm SHA256 .\quantum-gravity-theory-v1.0.0*.zip`. The internal `SHA256SUMS` covers the extracted files. Editing them or rerunning a module in place can change those hashes. Use a separate working copy for exploratory edits.
+Use the published [SHA256SUMS.txt](https://github.com/Riku-Tono/quantum-gravity-theory/releases/download/v1.0.1/SHA256SUMS.txt) to compare the ZIP hash before extracting. PowerShell users can run `Get-FileHash -Algorithm SHA256 .\quantum-gravity-theory-v1.0.1*.zip`. The internal `SHA256SUMS` covers the extracted files. Editing them or rerunning a module in place can change those hashes. Use a separate working copy for exploratory edits.
 
 ## Optional figures and reports
 
 The numerical runner does not render PNG or PDF files. The release includes the finished figures and five Japanese reports. Run the following separately from a working copy because they replace their output files.
 
-- [README chart](figures/zero_shift.py) — `python -X utf8 -B figures/zero_shift.py` with Matplotlib. The chart uses the nominal curves and the finite-sphere roots, independent of the single holdout example.
-- [Exchange](path_exchange/figures.py), [calibration](calibration_spec/figures.py) and [white-noise](white_floor/figures.py) plots — run the corresponding `figures.py` with Matplotlib and a Japanese font. The saved study plots use Matplotlib 3.10.9.
-- [Japanese reports](output/pdf/) — each matching `report.py` reads the saved tables. The reference setup for these reports uses Windows, Meiryo, Python 3.13 and ReportLab 5.2.0. Their explanations assume the original model parameters.
+- [README chart](figures/zero_shift.py) — `python -X utf8 -B docs/figures/zero_shift.py` with Matplotlib. The chart uses the nominal curves and the finite-sphere roots, independent of the single holdout example.
+- [Exchange](../studies/path_exchange/figures.py), [calibration](../studies/calibration_spec/figures.py) and [white-noise](../studies/white_floor/figures.py) plots — run the corresponding `figures.py` with Matplotlib and a Japanese font. The saved study plots use Matplotlib 3.10.9.
+- [Japanese reports](pdf/) — each matching `report.py` reads the saved tables. The reference setup for these reports uses Windows, Meiryo, Python 3.13 and ReportLab 5.2.0. Their explanations assume the original model parameters.
 
 ## 日本語での補足
 

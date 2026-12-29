@@ -58,9 +58,9 @@ Q = (1−cos(φA+φB))/2 は 0～1 に収まり、各試行で sin φA sin φB �
 Python 3.14、NumPy 2.5.5、SciPy 1.18.1 で解析とテストを実行した。PDF 作成は Windows のメイリオと Python 3.13、ReportLab 5.2.0 を使用した。以下は作業フォルダのルートから実行する例。PDF 再作成はオプションで、説明文は基準条件に固定している。
 
 ~~~powershell
-py -3.14 -B environment_bound/study.py --verify reference/yy_tables.zip
-py -3.14 -B environment_bound/test_study.py
-py -3.13 -B environment_bound/report.py
+py -3.14 -B studies/environment_bound/study.py --verify studies/reference/yy_tables.zip
+py -3.14 -B studies/environment_bound/test_study.py
+py -3.13 -B studies/environment_bound/report.py
 ~~~
 
 [数値照合用 ZIP](../reference/README.md) の 3 表を読み、DP と対照の YY・XX を比較する。照合を省くには --verify とその引数を省略する。結果は results 以下を更新する。summary.json に主要値、time.csv に時間、distance.csv に距離、sign.csv に DP 側の環境相関、rate.csv に上限別の既知上限検定、calibration.csv に移行誤差別の検出力を収録。空の消失時刻はもつれが生成されない場合。
@@ -70,7 +70,7 @@ py -3.13 -B environment_bound/report.py
 UTF-8 CSV の先頭行を phi_A_rad,phi_B_rad とし、各行に同じ 5 秒区間で得た 2 地点の環境由来位相をラジアンで記録する。A は 1,000 行、B は 10,000 行。例示の数値は必ず装置固有の裏づけが必要である。スクリプトは入力の由来、測定時刻、センサーの妥当性を自動確認しない。
 
 ~~~powershell
-py -3.14 -B environment_bound/calibrate.py phases.csv --gaussian-reserve-rate 0.0025
+py -3.14 -B studies/environment_bound/calibrate.py phases.csv --gaussian-reserve-rate 0.0025
 ~~~
 
 B を事前指定した場合は最後のオプションを --bounded-reserve-yy 0.010 に置き換える。本測定が完了した後に同じコマンドへ --matches と実際の一致数を追記する。await_signal は校正通過、inconclusive_calibration は校正不合格、inconclusive_signal は超過未確認、exceeds_calibrated_null は指定された仮説の棄却を表す。テストが作成する架空の入力は検証専用で保存しない。

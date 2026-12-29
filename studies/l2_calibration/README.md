@@ -69,11 +69,11 @@
 ~~~powershell
 $env:OPENBLAS_NUM_THREADS='1'
 $env:OMP_NUM_THREADS='1'
-python -B l2_calibration/draws.py --jobs 3
-python -B l2_calibration/analyze.py --jobs 2
-python -B l2_calibration/refine.py
-python -B l2_calibration/test_l2.py
-python -B l2_calibration/report.py
+python -B studies/l2_calibration/draws.py --jobs 3
+python -B studies/l2_calibration/analyze.py --jobs 2
+python -B studies/l2_calibration/refine.py
+python -B studies/l2_calibration/test_l2.py
+python -B studies/l2_calibration/report.py
 ~~~
 
-draws.py は tmp/l2_mc/ に計数から作った中間配列を出力する。ZIP はプログラム、必要な依存ファイル、表と PDF を収録し、中間配列は再生成する。テストと PDF 作成には中間配列は不要。固定残差ごとの率は fixed.csv、独立校正を含む率は random.csv、追加系に ±0.0001 s⁻¹ の固定ずれを入れた感度計算は bias.csv。すべての率は 0 から 1 で記録。m=7 は探索用。bias.csv は 54 ケースの 3 指標を別に同時補正した。
+draws.py は studies/tmp/l2_mc/ に計数から作った中間配列を出力する。ZIP はプログラム、必要な依存ファイル、表と PDF を収録し、中間配列は再生成する。テストと PDF 作成には中間配列は不要。固定残差ごとの率は fixed.csv、独立校正を含む率は random.csv、追加系に ±0.0001 s⁻¹ の固定ずれを入れた感度計算は bias.csv。すべての率は 0 から 1 で記録。m=7 は探索用。bias.csv は 54 ケースの 3 指標を別に同時補正した。

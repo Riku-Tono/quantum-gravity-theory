@@ -1,7 +1,7 @@
 /log/
 /tmp/
-/output/*
-!/output/pdf/
+/output/
+/studies/tmp/
 /.venv*/
 /wheels/
 /recomputed*/

@@ -28,14 +28,14 @@
 
 ## 再計算
 
-NumPy と SciPy を導入した環境で、リポジトリのルートから実行する。隣の `environment_bound` が必要。表と図は `path_exchange/results/` に上書きする。
+NumPy と SciPy を導入した環境で、リポジトリのルートから実行する。隣の `environment_bound` が必要。表と図は `studies/path_exchange/results/` に上書きする。
 
 ```sh
-python -X utf8 -B path_exchange/test_model.py
-python -X utf8 -B path_exchange/scan.py
-python -X utf8 -B path_exchange/verify.py
-python -X utf8 -B path_exchange/shield.py
-python -X utf8 -B path_exchange/figures.py
+python -X utf8 -B studies/path_exchange/test_model.py
+python -X utf8 -B studies/path_exchange/scan.py
+python -X utf8 -B studies/path_exchange/verify.py
+python -X utf8 -B studies/path_exchange/shield.py
+python -X utf8 -B studies/path_exchange/figures.py
 ```
 
 - `verify.py` は時間領域の計算、行列指数、モンテカルロ法などとの比較を [checks.json](results/checks.json) に保存する。検算用の条件は候補表と異なる。

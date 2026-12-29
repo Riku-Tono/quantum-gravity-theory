@@ -88,12 +88,12 @@ print(sigma, node(5.5, sigma))
 
 ## 再現方法
 
-Python 3.14、NumPy 2.5.5、SciPy 1.18.1 で解析。展開後のルートから以下を実行する。既存の sigma_zero/results の同名ファイルを更新する。PDF の生成は任意で、メイリオ入り Windows と Python 3.13、ReportLab 5.2.0 を使用。PDF の説明は基準のシミュレーション条件に固定されている。
+Python 3.14、NumPy 2.5.5、SciPy 1.18.1 で解析。展開後のルートから以下を実行する。既存の studies/sigma_zero/results の同名ファイルを更新する。PDF の生成は任意で、メイリオ入り Windows と Python 3.13、ReportLab 5.2.0 を使用。PDF の説明は基準のシミュレーション条件に固定されている。
 
 ~~~powershell
-py -3.14 -B sigma_zero/run.py
-py -3.14 -B sigma_zero/test_sigma.py
-py -3.13 -B sigma_zero/report.py
+py -3.14 -B studies/sigma_zero/run.py
+py -3.14 -B studies/sigma_zero/test_sigma.py
+py -3.13 -B studies/sigma_zero/report.py
 ~~~
 
 - physics.py が球の積分、環境モデル、相関を計算する。元の path_exchange コードの実行は不要。ローカルに candidates.csv がある場合は候補 A の振動項を照合する。

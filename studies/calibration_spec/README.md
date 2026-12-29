@@ -176,10 +176,10 @@ A・18.5 μm は正味がほぼ 0 だが、±1〜1.4 の項が打ち消し合っ
 Python 3.14、NumPy 2.5.5、SciPy 1.18.1、図は Matplotlib 3.10.9。sigma_zero、path_prediction、path_exchange が隣にある状態で実行する。
 
 ~~~powershell
-py -3.14 -B calibration_spec/run.py
-py -3.14 -B calibration_spec/verify.py
-py -3.14 -B calibration_spec/test_spec.py
-py -3.14 -B calibration_spec/figures.py
+py -3.14 -B studies/calibration_spec/run.py
+py -3.14 -B studies/calibration_spec/verify.py
+py -3.14 -B studies/calibration_spec/test_spec.py
+py -3.14 -B studies/calibration_spec/figures.py
 ~~~
 
 - spec.py が雑音源ごとの分解、校正ずれへの応答、模擬実験。run.py が表、verify.py が検算。

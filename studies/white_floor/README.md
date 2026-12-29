@@ -228,10 +228,10 @@ DP があると幅を広げるほど自己率でコントラストが落ちる�
 Python 3.14、NumPy 2.5.5、SciPy 1.18.1、図は Matplotlib 3.10.9。calibration_spec、sigma_zero、path_prediction、path_exchange が隣にある状態で実行する。
 
 ~~~powershell
-py -3.14 -X utf8 -B white_floor/run.py
-py -3.14 -X utf8 -B white_floor/verify.py
-py -3.14 -X utf8 -B white_floor/test_floor.py
-py -3.14 -X utf8 -B white_floor/figures.py
+py -3.14 -X utf8 -B studies/white_floor/run.py
+py -3.14 -X utf8 -B studies/white_floor/verify.py
+py -3.14 -X utf8 -B studies/white_floor/test_floor.py
+py -3.14 -X utf8 -B studies/white_floor/figures.py
 ~~~
 
 - sources.py が起源ごとの式（SI 単位）、floor.py がフロアを差し替える層と測定の統計、run.py が表、verify.py が検算。

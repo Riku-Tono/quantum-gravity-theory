@@ -87,10 +87,10 @@
 ~~~powershell
 $env:OPENBLAS_NUM_THREADS='1'
 $env:OMP_NUM_THREADS='1'
-python -B drift_study/run.py all --jobs 3
-python -B drift_study/challenge.py
-python -B drift_study/test_drift.py
-python -B drift_study/report.py
+python -B studies/drift_study/run.py all --jobs 3
+python -B studies/drift_study/challenge.py
+python -B studies/drift_study/test_drift.py
+python -B studies/drift_study/report.py
 ~~~
 
 - run.py confirm は判定用の 6 設定、run.py scan は感度試験用の 30 設定。--jobs 1 で逐次実行できる。各条件の乱数種、設定、試行数、しきい値は実行前に results/*_design.json に書き出す。外部の事前登録は行っていない。
